@@ -1,0 +1,85 @@
+<section class="edit-massive-list">
+  <lib-breadcrumb (parentNavigate)="navigateTo($event)"></lib-breadcrumb>
+  <div class="edit-massive-list__header">
+    <span class="edit-massive-list__title">{{ 'EDIT_MASSIVE_LIST' | translate }}</span>
+    <lib-button size="small" label="Editar" variant="filled" (click)="openEditMassive()" icon="edit-massive-white">
+    </lib-button>
+  </div>
+  <div class="edit-massive-list__options-container">
+    <div class="edit-massive-list__options">
+      <div class="edit-massive-list__options-header">
+        <span class="edit-massive-list__options-title">Beneficios</span>
+        <lib-icon-button class="edit-massive-list__icon-button" variant="tonal" size="small"
+          (click)="openEditBenefits()">
+          <mat-icon class="edit-massive-list__icon edit-massive-list__icon--sm" svgIcon="edit"></mat-icon>
+        </lib-icon-button>
+      </div>
+      @for (section of benefitSections; track section.title) {
+      <div class="edit-massive-list__benefit-section">
+        <span class="edit-massive-list__options-value">{{ section.title }}</span>
+        @for (item of section.items; track item) {
+        <div class="edit-massive-list__benefit-row">
+          <mat-icon class="edit-massive-list__icon edit-massive-list__icon--sm" svgIcon="check"></mat-icon>
+          <span class="edit-massive-list__select-value">{{ item }}</span>
+        </div>
+        }
+      </div>
+      }
+    </div>
+    <div class="edit-massive-list__options">
+      <div class="edit-massive-list__options-header">
+        <span class="edit-massive-list__options-title">Imagen de tarjeta Credix</span>
+        <lib-icon-button class="edit-massive-list__icon-button" variant="tonal" size="small"
+          (click)="openEditBenefits()">
+          <mat-icon class="edit-massive-list__icon edit-massive-list__icon--sm" svgIcon="edit"></mat-icon>
+        </lib-icon-button>
+      </div>
+      <div class="edit-massive-list__card-list">
+        @for (card of cardItems; track card.fileName) {
+        <div class="edit-massive-list__card-item">
+          <span class="edit-massive-list__card-name">{{ card.name }}</span>
+          <div class="edit-massive-list__card-row">
+            <div class="edit-massive-list__card-col">
+              <mat-icon class="edit-massive-list__icon edit-massive-list__icon--lg"
+                svgIcon="content-edit-massive"></mat-icon>
+              <span class="edit-massive-list__card-text">{{ card.fileName }}</span>
+            </div>
+            <div class="edit-massive-list__card-col">
+              <mat-icon class="edit-massive-list__icon edit-massive-list__icon--lg"
+                svgIcon="background-color-massive"></mat-icon>
+              <span class="edit-massive-list__card-color">{{ card.color }}</span>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    <div class="edit-massive-list__options">
+      <div class="edit-massive-list__options-header">
+        <span class="edit-massive-list__options-title">Hipervínculos</span>
+        <lib-icon-button class="edit-massive-list__icon-button" variant="tonal" size="small"
+          (click)="openEditBenefits()">
+          <mat-icon class="edit-massive-list__icon edit-massive-list__icon--sm" svgIcon="edit"></mat-icon>
+        </lib-icon-button>
+      </div>
+      @for (item of hyperlinkItems; track item.url) {
+      <div class="edit-massive-list__link-block">
+        <span class="edit-massive-list__options-value">{{ item.label }}</span>
+        @if (item.url) {
+        <span class="edit-massive-list-url">{{ item.url }}</span>
+        }
+      </div>
+      }
+    </div>
+    <div class="edit-massive-list__options edit-massive-list__options--products">
+      <div class="edit-massive-list__options-header">
+        <span class="edit-massive-list__options-title">Productos extra</span>
+      </div>
+      <div class="channel-list__toggle-item">
+        <lib-slide-toggle [checked]="extraProduct.selected" (checkedChange)="onExtraProductToggleChange($event)">
+          {{ extraProduct.name }}
+        </lib-slide-toggle>
+      </div>
+    </div>
+  </div>
+</section>

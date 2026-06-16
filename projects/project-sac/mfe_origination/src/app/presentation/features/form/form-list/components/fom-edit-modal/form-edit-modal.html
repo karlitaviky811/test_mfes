@@ -1,0 +1,37 @@
+<div class="form-edit-modal" [formGroup]="editForm">
+  <div class="card-image-fields__row">
+    <div class="card-image-fields__group">
+      <lib-text-field class="edit-massive-modal__field-image" appearance="outlined" width="17.5rem"
+        [control]="editForm.controls.imageName" label="Nombre de archivo" [suffixIconBand]="false" prefixSvgIcon="picture"
+        [placeholder]="cardImageItems()[0]?.name ?? ''" [hint]="cardImageItems()[0]?.hint ?? ''"></lib-text-field>
+    </div>
+    <div class="card-image-fields__group card-image-fields__group--color">
+      <div class="card-image-fields__color-row">
+        <lib-text-field class="edit-massive-modal__field-image-colorpicker" appearance="outlined" width="12.5rem"
+          [control]="editForm.controls.imageColor" label="Color" [suffixIconBand]="false"
+          [placeholder]="cardImageItems()[0]?.fileName ?? ''" [hint]="cardImageItems()[0]?.hint ?? ''"></lib-text-field>
+        <div class="card-image-fields__color-preview" [style.backgroundColor]="cardImageItems()[0]?.color"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-image-fields__group card-image-fields__group--description">
+    <div class="card-image-fields__description-row">
+      <mat-form-field appearance="outline" class="form-edit-modal__description-field">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput formControlName="description" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+
+  <div class="form-edit-modal__previews">
+    <div class="form-edit-modal__preview form-edit-modal__preview--wide">
+      <img class="form-edit-modal__preview-img" src="/assets/images/preview-form.jpg" alt="Bienvenida" />
+    </div>
+    <div class="form-edit-modal__preview form-edit-modal__preview--narrow">
+      <img class="form-edit-modal__preview-img" src="/assets/images/preview-form.jpg" alt="Bienvenida" />
+    </div>
+  </div>
+
+

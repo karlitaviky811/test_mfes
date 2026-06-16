@@ -1,0 +1,19 @@
+<section class="massive-hyperlinks">
+  <div class="massive-hyperlinks__fields">
+    @for (field of fields(); track field.title) {
+      <div class="massive-hyperlinks__field">
+        <lib-text-field
+          class="massive-hyperlinks__input"
+          [control]="controlFor(field)"
+          [label]="field.title"
+          [placeholder]="field.placeholder"
+          [disabled]="false"
+          [fullWidth]="true"
+          [suffixIconBand]="false"
+          [hint]="''"
+        ></lib-text-field>
+      </div>
+    }
+  </div>
+</section>
+

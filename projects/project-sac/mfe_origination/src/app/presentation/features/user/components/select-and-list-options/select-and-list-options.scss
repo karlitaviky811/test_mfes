@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.select-and-list-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.select-and-list-options__title {
+  color: var(--pallete-scheme-surface-on-surface, #181c1e);
+  font-family: var(--typescale-title-medium-font, Heebo), sans-serif;
+  font-size: calc(var(--typescale-title-medium-size, 16) * 1px);
+  font-weight: var(--typescale-title-medium-weight-emphasized, 700);
+  line-height: calc(var(--typescale-title-medium-line-height, 24) * 1px);
+  letter-spacing: calc(var(--typescale-title-medium-tracking, 0.15) * 1px);
+  margin: 0;
+}
+
+.select-and-list-options__field-wrapper {
+  width: 280px;
+}
+
+.select-and-list-options__list {
+  width: 100%;
+}
+
+.select-and-list-options__list-wrapper {
+  width: 17.5rem;
+}

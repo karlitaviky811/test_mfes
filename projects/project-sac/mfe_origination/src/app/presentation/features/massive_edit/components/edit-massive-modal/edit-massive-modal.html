@@ -1,0 +1,22 @@
+<mat-tab-group class="edit-massive-modal__tabs" [mat-stretch-tabs]="true" fitInkBarToContent mat-align-tabs="start"
+  animationDuration="0ms">
+  <mat-tab label="Beneficios">
+    <div class="edit-massive-modal__tab-content app-scrollbar-figma">
+      <app-massive-benefits-tab
+        [sections]="benefitSections"
+        icon="success-check"
+        iconColor="#19D27E"
+      ></app-massive-benefits-tab>
+    </div>
+  </mat-tab>
+  <mat-tab label="Imagen">
+    <div class="edit-massive-modal__tab-content app-scrollbar-figma">
+      <app-card-image-fields [items]="cardImageItems"></app-card-image-fields>
+    </div>
+  </mat-tab>
+  <mat-tab label="Hipervínculos">
+    <div class="edit-massive-modal__tab-content app-scrollbar-figma">
+      <app-massive-hyperlinks-tab [fields]="hyperlinkFields"></app-massive-hyperlinks-tab>
+    </div>
+  </mat-tab>
+</mat-tab-group>

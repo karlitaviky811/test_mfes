@@ -1,0 +1,18 @@
+{
+  "source": [
+    "shared/lib-ui/tokens/Primitives.tokens.json",
+    "shared/lib-ui/tokens/Baseline.tokens.json",
+    "shared/lib-ui/tokens/Mode1.tokens.json"  ],
+  "platforms": {
+    "graph": {
+      "transformGroup": "js",
+      "buildPath": "shared/lib-ui/scripts/reports/",
+      "files": [
+        {
+          "destination": "style-dictionary-token-graph.json",
+          "format": "json/nested"
+        }
+      ]
+    }
+  }
+}

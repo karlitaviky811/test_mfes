@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  height: 100%;
+}
+
+:host lib-sidebar {
+  width: 100%;
+}
+
+:host ::ng-deep .sidebar {
+  align-items: stretch;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: rgba(228, 35, 19, 0.1);
+}
+
+.sidebar-brand__icon {
+  width: 32px;
+  height: 32px;
+  color: #e42313;
+  fill: currentColor;
+}

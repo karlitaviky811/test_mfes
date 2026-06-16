@@ -1,0 +1,66 @@
+.card-image-fields__row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.card-image-fields__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-image-fields__color-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card-image-fields__color-preview {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #696D6F;
+}
+
+.card-image-fields__file-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+.card-image-fields__file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edit-massive-modal__field-image {
+  width: 17.5rem;
+  pointer-events: none;
+}
+
+.edit-massive-modal__field-image-range {
+  width: 15rem;
+}
+
+.edit-massive-modal__field-image-colorpicker {
+  width: 7.5rem;
+}
+
+.edit-massive-modal__field-image-label {
+  color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.edit-massive-modal__range-value {
+  color: #434749;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}

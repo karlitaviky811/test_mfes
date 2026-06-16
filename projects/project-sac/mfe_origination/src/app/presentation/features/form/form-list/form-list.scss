@@ -1,0 +1,270 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+.form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+.form-list__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.form-list__tab-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+.form-list__tabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+:host ::ng-deep .form-list__tabs .mat-mdc-tab-body-wrapper {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+:host ::ng-deep .form-list__tabs .mat-mdc-tab-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+:host ::ng-deep .form-list__tabs .mat-mdc-tab-body-content {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.form-list__tab-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-top: 1rem;
+}
+
+/* La tabla ocupa exactamente el alto disponible del tab */
+:host ::ng-deep .form-list__table {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+::ng-deep .form-list__actions-menu {
+  background-color: var(--menus-wip-baseline-enabled-menu-container-color, #ebeef0);
+  border-radius: var(--menus-wip-baseline-enabled-menu-container-shape, 4px);
+  max-height: 20rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+
+  .mat-mdc-menu-content {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  &::-webkit-scrollbar {
+    width: 0.25rem;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--Gris-100, #f3f4f6);
+    border-radius: var(--Corner-Radius-Full, 6.25rem);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--Gris-500, #6a7282);
+    border-radius: var(--Corner-Radius-Small, 0.5rem);
+    min-height: 3rem;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--Gris-500, #6a7282) 80%, black);
+  }
+
+  .form-list__menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 56px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    font-family: var(--menus-wip-common-typography-menu-item-label-text-font, Heebo), sans-serif;
+    font-size: var(--lists-wip-common-typography-list-list-item-label-text-size, 16px);
+    font-weight: var(--lists-wip-common-typography-list-list-item-label-text-weight, 400);
+    line-height: var(--lists-wip-common-typography-list-list-item-label-text-line-height, 24px);
+    letter-spacing: var(--lists-wip-common-typography-list-list-item-label-text-tracking, 0.5px);
+    color: var(--lists-wip-common-color-enabled-list-list-item-label-text-color, #181c1e);
+  }
+
+  .form-list__menu-item.mat-mdc-menu-item .mat-mdc-menu-item-text {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .form-list__menu-item .user-list__icon-button-icon,
+  .form-list__menu-item-icon {
+    color: var(--lists-wip-common-color-enabled-list-list-item-label-text-color, #181c1e);
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .form-list__menu-item-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .form-list__menu-item-action {
+    margin-left: auto;
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+
+  .form-list__menu-item-action .ui-icon-btn {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    padding-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .form-list__menu-item-action .ui-icon-btn::after {
+    background: transparent !important;
+    opacity: 0 !important;
+  }
+
+  .form-list__menu-item-action .ui-icon-btn__content {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    overflow: visible !important;
+  }
+
+  .form-list__menu-item-action .ui-icon-btn__content .mat-icon {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 24px !important;
+    line-height: 24px !important;
+  }
+}
+
+.form-list__actions-button {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: none;
+  background-color: var(--rojo-e-42313, #E42313);
+  color: var(--blanco-ffffff, #fff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #c41c10;
+  }
+}
+
+.form-list__tabs ::ng-deep .mat-mdc-tab-header {
+  padding-right: 72px;
+}
+
+:host ::ng-deep .form-list__tabs .shared-table__body-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+:host ::ng-deep .form-list__tabs .mat-mdc-header-cell,
+:host ::ng-deep .form-list__tabs .mat-mdc-cell {
+  white-space: nowrap;
+}
+
+.form-list__url-button {
+  min-width: 0 !important;
+}
+
+::ng-deep .form-list__url-button .mdc-button__label,
+::ng-deep .form-list__url-button .mat-icon {
+  color: var(--pallete-scheme-link-link, #239df7) !important;
+}
+
+::ng-deep .form-list__url-button,
+::ng-deep .form-list__url-button:hover,
+::ng-deep .form-list__url-button:focus,
+::ng-deep .form-list__url-button:active,
+::ng-deep .form-list__url-button.cdk-program-focused,
+::ng-deep .form-list__url-button.cdk-keyboard-focused {
+  background: transparent !important;
+}
+
+::ng-deep .form-list__url-button .mat-mdc-button-persistent-ripple::before,
+::ng-deep .form-list__url-button:hover .mat-mdc-button-persistent-ripple::before,
+::ng-deep .form-list__url-button:focus .mat-mdc-button-persistent-ripple::before,
+::ng-deep .form-list__url-button:active .mat-mdc-button-persistent-ripple::before,
+::ng-deep .form-list__url-button .mat-ripple-element {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+.form-list-filters__row {
+  padding-top: 2rem;
+}
+
+:host ::ng-deep .form-list-filters__row .mat-mdc-select-arrow,
+:host ::ng-deep .form-list-filters__row .mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+:host ::ng-deep .form-list-filters__row .mat-mdc-select-trigger {
+  padding-right: 0 !important;
+}

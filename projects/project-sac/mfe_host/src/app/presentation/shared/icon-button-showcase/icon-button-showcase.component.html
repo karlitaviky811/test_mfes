@@ -1,0 +1,208 @@
+<main class="icon-btn-showcase">
+  <header class="icon-btn-showcase__hero" aria-label="Icon buttons header">
+    <h1 class="icon-btn-showcase__heroTitle">Icon buttons</h1>
+
+    <a
+      class="icon-btn-showcase__heroLink"
+      href="https://m3.material.io/components/icon-buttons/overview"
+      target="_blank"
+      rel="noreferrer"
+    >
+      See design guideline
+    </a>
+
+    <p class="icon-btn-showcase__heroDesc">
+      Icon buttons help people take compact actions (e.g. favorite, close, refresh). They display only an icon.
+    </p>
+
+    <div class="icon-btn-showcase__heroDivider" role="separator" aria-orientation="horizontal"></div>
+  </header>
+
+  <div class="icon-btn-showcase__content">
+    <p class="icon-btn-showcase__hint">
+      Tips: probá <b>hover</b>, <b>focus</b> (Tab), <b>pressed</b> (click/Space) y <b>disabled</b>.
+      En la sección Toggle, verificá <b>selected/unselected</b>.
+    </p>
+
+    <nav class="icon-btn-showcase__toc" aria-label="Icon button types">
+      <a class="icon-btn-showcase__tocLink" href="#nueve-disenos-figma">9 diseños Figma</a>
+      <a class="icon-btn-showcase__tocLink" href="#lib-icon-button">lib-icon-button</a>
+    </nav>
+
+    <!-- 9 diseños Figma: tabla por estado (Pressed, Focused, Hover, Enabled, Disabled) y tamaños (xsmall → xlarge). -->
+    <section class="icon-btn-showcase__section" id="nueve-disenos-figma">
+      <h2 class="app-typography-title-medium icon-btn-showcase__title">9 diseños Figma</h2>
+      <p class="icon-btn-showcase__hint icon-btn-showcase__hint--block">
+        Por estado (Pressed, Focused, Hover, Enabled, Disabled) y cada tamaño (xsmall → xlarge). Colores y paddings desde <code>_tokens-icon-buttons</code>.
+      </p>
+      <div class="icon-btn-showcase__table-wrap">
+        <table class="icon-btn-showcase__table" role="table" aria-label="9 diseños icon button por estado y tamaño">
+          <thead>
+            <tr>
+              <th class="icon-btn-showcase__th icon-btn-showcase__th--design">Diseño</th>
+              <th class="icon-btn-showcase__th">Pressed</th>
+              <th class="icon-btn-showcase__th">Focused</th>
+              <th class="icon-btn-showcase__th">Hover</th>
+              <th class="icon-btn-showcase__th">Enabled</th>
+              <th class="icon-btn-showcase__th">Disabled</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (design of designs; track design.figmaUrl) {
+              <tr class="icon-btn-showcase__tr">
+                <td class="icon-btn-showcase__td icon-btn-showcase__td--design">
+                  <a class="icon-btn-showcase__figmaLink" [href]="design.figmaUrl" target="_blank" rel="noreferrer">Figma</a>
+                  <span class="icon-btn-showcase__designLabel">{{ design.label }}</span>
+                </td>
+                @for (state of states; track state) {
+                  <td class="icon-btn-showcase__td">
+                    <div class="icon-btn-showcase__state-cell" [class.icon-btn-showcase__state-cell--pressed]="state === 'pressed'" [class.icon-btn-showcase__state-cell--focused]="state === 'focused'" [class.icon-btn-showcase__state-cell--hover]="state === 'hover'">
+                      @for (sz of sizes; track sz) {
+                        @if (design.toggle) {
+                          <lib-icon-button
+                            [variant]="design.variant"
+                            [size]="sz"
+                            [toggle]="true"
+                            [selected]="isDesignSelected(design)"
+                            [disabled]="state === 'disabled'"
+                            (click)="toggleDesignSelection(design)"
+                          >
+                            @if (isDesignSelected(design)) {
+                              <mat-icon>favorite</mat-icon>
+                            } @else {
+                              <mat-icon>favorite_border</mat-icon>
+                            }
+                          </lib-icon-button>
+                        } @else {
+                          <lib-icon-button
+                            [variant]="design.variant"
+                            [size]="sz"
+                            [disabled]="state === 'disabled'"
+                          >
+                            <mat-icon>favorite</mat-icon>
+                          </lib-icon-button>
+                        }
+                      }
+                    </div>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p class="icon-btn-showcase__hint icon-btn-showcase__table-legend">
+          En cada celda: tamaños <strong>xsmall → small → medium → large → xlarge</strong> (de menor a mayor).
+        </p>
+      </div>
+    </section>
+
+    <section class="icon-btn-showcase__section" id="lib-icon-button">
+      <h2 class="app-typography-title-medium icon-btn-showcase__title">lib-icon-button</h2>
+      <p class="icon-btn-showcase__hint icon-btn-showcase__hint--block">
+        Icon button con variantes (filled, tonal, outlined, standard, action), tamaños, shape (round/square) y space (narrow, default, wide).
+      </p>
+
+      <div class="icon-btn-showcase__block">
+        <div class="icon-btn-showcase__subtitle app-typography-title-small">Ejemplos por variante</div>
+        <div class="icon-btn-showcase__grid">
+          @for (variant of variants; track variant) {
+            <div class="icon-btn-showcase__cell">
+              <div class="icon-btn-showcase__cellTitle">{{ variant }}</div>
+              <div class="icon-btn-showcase__row">
+                <lib-icon-button [variant]="variant" size="medium">
+                  <mat-icon>favorite</mat-icon>
+                </lib-icon-button>
+                <lib-icon-button [variant]="variant" size="medium" [disabled]="true">
+                  <mat-icon>favorite</mat-icon>
+                </lib-icon-button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="icon-btn-showcase__block">
+        <div class="icon-btn-showcase__subtitle app-typography-title-small">Por variante, tamaño y shape</div>
+        @for (variant of variants; track variant) {
+          <div class="icon-btn-showcase__variant">
+            <h3 class="app-typography-title-small icon-btn-showcase__variantTitle">{{ variant }}</h3>
+            @for (shape of shapes; track shape) {
+              <div class="icon-btn-showcase__shape">
+                <div class="icon-btn-showcase__shapeTitle app-typography-title-small">Shape: {{ shape }}</div>
+                <div class="icon-btn-showcase__grid">
+                  @for (size of sizes; track size) {
+                    <div class="icon-btn-showcase__cell">
+                      <div class="icon-btn-showcase__cellTitle">{{ size }}</div>
+                      <div class="icon-btn-showcase__row">
+                        <lib-icon-button [variant]="variant" [size]="size" [shape]="shape">
+                          <mat-icon>add</mat-icon>
+                        </lib-icon-button>
+                        <lib-icon-button [variant]="variant" [size]="size" [shape]="shape" [disabled]="true">
+                          <mat-icon>add</mat-icon>
+                        </lib-icon-button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="icon-btn-showcase__block">
+        <div class="icon-btn-showcase__subtitle app-typography-title-small">Toggle (selected / unselected)</div>
+        <div class="icon-btn-showcase__grid">
+          <div class="icon-btn-showcase__cell">
+            <div class="icon-btn-showcase__cellTitle">Standard toggle</div>
+            <div class="icon-btn-showcase__row">
+              <lib-icon-button variant="standard" [toggle]="true" [selected]="toggleState.standard" (click)="toggleSelection('standard')">
+                @if (toggleState.standard) {
+                  <mat-icon>favorite</mat-icon>
+                } @else {
+                  <mat-icon>favorite_border</mat-icon>
+                }
+              </lib-icon-button>
+            </div>
+          </div>
+          <div class="icon-btn-showcase__cell">
+            <div class="icon-btn-showcase__cellTitle">Filled toggle</div>
+            <div class="icon-btn-showcase__row">
+              <lib-icon-button variant="filled" [toggle]="true" [selected]="toggleState.filled" (click)="toggleSelection('filled')">
+                @if (toggleState.filled) {
+                  <mat-icon>favorite</mat-icon>
+                } @else {
+                  <mat-icon>favorite_border</mat-icon>
+                }
+              </lib-icon-button>
+            </div>
+          </div>
+          <div class="icon-btn-showcase__cell">
+            <div class="icon-btn-showcase__cellTitle">Outlined toggle</div>
+            <div class="icon-btn-showcase__row">
+              <lib-icon-button variant="outlined" [toggle]="true" [selected]="toggleState.outlined" (click)="toggleSelection('outlined')">
+                @if (toggleState.outlined) {
+                  <mat-icon>favorite</mat-icon>
+                } @else {
+                  <mat-icon>favorite_border</mat-icon>
+                }
+              </lib-icon-button>
+            </div>
+          </div>
+          <div class="icon-btn-showcase__cell">
+            <div class="icon-btn-showcase__cellTitle">Tonal toggle</div>
+            <div class="icon-btn-showcase__row">
+              <lib-icon-button variant="tonal" [toggle]="true" [selected]="toggleState.tonal" (click)="toggleSelection('tonal')">
+                @if (toggleState.tonal) {
+                  <mat-icon>favorite</mat-icon>
+                } @else {
+                  <mat-icon>favorite_border</mat-icon>
+                }
+              </lib-icon-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

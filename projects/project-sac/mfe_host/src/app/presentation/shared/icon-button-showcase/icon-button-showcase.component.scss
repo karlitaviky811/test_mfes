@@ -1,0 +1,280 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.icon-btn-showcase {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+  background: var(--app-pallete-scheme-surface-surface-container-lowest, #ffffff);
+}
+
+.icon-btn-showcase__hero {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 52px;
+  background: var(--app-pallete-scheme-surface-surface-container-lowest, #ffffff);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+
+.icon-btn-showcase__heroTitle {
+  margin: 0;
+  color: var(--app-pallete-scheme-surface-on-surface, #181c1e);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1;
+}
+
+.icon-btn-showcase__heroLink {
+  color: var(--app-pallete-scheme-link-link, #239df7);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.icon-btn-showcase__heroDesc {
+  margin: 0;
+  color: var(--app-pallete-scheme-surface-on-surface, #181c1e);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  max-width: 980px;
+}
+
+.icon-btn-showcase__heroDivider {
+  height: 1px;
+  width: 100%;
+  background: var(--app-pallete-scheme-surface-outline-variant, #c3c7c9);
+}
+
+.icon-btn-showcase__content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.icon-btn-showcase__hint {
+  margin: 0;
+  max-width: 980px;
+  opacity: 0.9;
+}
+
+.icon-btn-showcase__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.icon-btn-showcase__title {
+  margin: 0;
+}
+
+.icon-btn-showcase__block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icon-btn-showcase__subtitle {
+  opacity: 0.9;
+}
+
+.icon-btn-showcase__shape {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icon-btn-showcase__toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.icon-btn-showcase__tocLink {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.icon-btn-showcase__tocLink:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.icon-btn-showcase__tocLink:focus-visible {
+  outline: 2px solid rgba(25, 118, 210, 0.6);
+  outline-offset: 2px;
+}
+
+.icon-btn-showcase__variant {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icon-btn-showcase__variantTitle {
+  opacity: 0.9;
+}
+
+.icon-btn-showcase__shapeTitle {
+  opacity: 0.85;
+}
+
+.icon-btn-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.icon-btn-showcase__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.icon-btn-showcase__cellTitle {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.icon-btn-showcase__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.icon-btn-showcase__grid--nine {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.icon-btn-showcase__figmaLink {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--app-pallete-scheme-link-link, #239df7);
+  text-decoration: underline;
+}
+
+.icon-btn-showcase__figmaLink:hover {
+  opacity: 0.9;
+}
+
+.icon-btn-showcase__cellTitle code,
+.icon-btn-showcase__hint code {
+  font-size: 0.9em;
+  padding: 0 4px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+
+// Tabla 9 diseños: estados (Pressed, Focused, Hover, Enabled, Disabled) × tamaños
+.icon-btn-showcase__table-wrap {
+  overflow-x: auto;
+  margin: 0 -8px;
+}
+
+.icon-btn-showcase__table-legend {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.icon-btn-showcase__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.icon-btn-showcase__th,
+.icon-btn-showcase__td {
+  padding: 12px 8px;
+  vertical-align: middle;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.icon-btn-showcase__th {
+  font-weight: 600;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.icon-btn-showcase__th--design,
+.icon-btn-showcase__td--design {
+  min-width: 120px;
+  text-align: left;
+}
+
+.icon-btn-showcase__designLabel {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.icon-btn-showcase__state-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+// Forzar estado visual (preview) para Pressed, Focused, Hover
+.icon-btn-showcase__state-cell--pressed ::ng-deep .ui-icon-btn::after {
+  opacity: var(--ui-icon-btn-pressed-layer-opacity) !important;
+  background-color: var(--ui-icon-btn-pressed-layer-color) !important;
+}
+
+.icon-btn-showcase__state-cell--pressed ::ng-deep .ui-icon-btn {
+  border-radius: var(--ui-icon-btn-pressed-radius) !important;
+}
+
+.icon-btn-showcase__state-cell--focused ::ng-deep .ui-icon-btn {
+  outline: var(--ui-icon-btn-focus-ring-width) solid var(--ui-icon-btn-focus-ring-color) !important;
+  outline-offset: var(--ui-icon-btn-focus-ring-offset) !important;
+}
+
+.icon-btn-showcase__state-cell--focused ::ng-deep .ui-icon-btn::after {
+  opacity: var(--ui-icon-btn-focus-layer-opacity) !important;
+  background-color: var(--ui-icon-btn-focus-layer-color) !important;
+}
+
+.icon-btn-showcase__state-cell--hover ::ng-deep .ui-icon-btn::after {
+  opacity: var(--ui-icon-btn-hover-layer-opacity) !important;
+  background-color: var(--ui-icon-btn-hover-layer-color) !important;
+}

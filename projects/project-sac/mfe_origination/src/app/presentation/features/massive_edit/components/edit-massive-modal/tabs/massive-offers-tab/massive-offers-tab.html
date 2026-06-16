@@ -1,0 +1,72 @@
+<section class="massive-offers">
+  <div class="massive-offers__section">
+    <span class="massive-offers__label">Nombre del Paquete</span>
+
+    <div class="massive-offers__package-name">
+      <div class="massive-offers__row">
+        <mat-form-field class="massive-offers__field massive-offers__field--package-name massive-offers__field--no-subscript"
+          appearance="outline" subscriptSizing="dynamic">
+          <input matInput type="text" placeholder="Familia Credix" />
+        </mat-form-field>
+
+        <lib-slide-toggle [checked]="true"></lib-slide-toggle>
+      </div>
+
+      <span class="massive-offers__hint">Máximo 55 caracteres</span>
+    </div>
+  </div>
+
+  <div class="massive-offers__section">
+    <span class="massive-offers__label">Descripción del paquete</span>
+    <mat-form-field class="massive-offers__field massive-offers__field--no-subscript" appearance="outline"
+      subscriptSizing="dynamic">
+      <textarea matInput class="massive-offers__textarea" placeholder="Ex: A detailed description"></textarea>
+    </mat-form-field>
+    <span class="massive-offers__hint">Máximo 55 caracteres</span>
+  </div>
+
+  <div class="massive-offers__section">
+    <span class="massive-offers__label">Beneficios</span>
+    <div class="massive-offers__benefits">
+      @for (benefit of packageBenefits(); track benefit.text) {
+        <app-massive-benefit-row
+          [value]="benefit.text"
+          [icon]="benefit.icon"
+          [iconColor]="benefit.color"
+          [textColor]="benefit.color"
+        ></app-massive-benefit-row>
+      }
+    </div>
+  </div>
+
+  <div class="massive-offers__section">
+    <span class="massive-offers__label">Imagen Tarjeta Credix</span>
+
+    @for (field of cardImageFields(); track field) {
+      <div class="massive-offers__row">
+        <mat-form-field class="massive-offers__field" appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <input matInput type="text" [placeholder]="field.placeholder" />
+          <mat-hint>{{ field.hint }}</mat-hint>
+        </mat-form-field>
+
+        <lib-slide-toggle [checked]="field.checked"></lib-slide-toggle>
+      </div>
+    }
+  </div>
+
+  <div class="massive-offers__section">
+    <span class="massive-offers__label">Beneficios</span>
+    <div class="massive-offers__benefits">
+      @for (benefit of packageBenefits(); track benefit.text) {
+        <app-massive-benefit-row
+          [value]="benefit.text"
+          [icon]="benefit.icon"
+          [iconColor]="benefit.color"
+          [textColor]="benefit.color"
+        ></app-massive-benefit-row>
+      }
+    </div>
+  </div>
+</section>
+

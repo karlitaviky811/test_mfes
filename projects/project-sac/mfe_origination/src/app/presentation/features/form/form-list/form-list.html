@@ -1,0 +1,121 @@
+<div class="form-list">
+  <div class="form-list__header">
+    <lib-breadcrumb (parentNavigate)="navigateTo($event)"></lib-breadcrumb>
+    <span class="app-typography-headline-medium">{{ 'Gestión de formularios' | translate }}</span>
+  </div>
+
+  <div class="form-list__tab-group">
+    <button
+      type="button"
+      class="form-list__actions-button"
+      aria-label="Acciones"
+      [matMenuTriggerFor]="formActionsMenu"
+    >
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #formActionsMenu="matMenu" class="form-list__actions-menu">
+
+      <div mat-menu-item class="form-list__menu-item" (click)="goToCreate()">
+        <span class="form-list__menu-item-label">{{ 'FORM' | translate }}</span>
+        <lib-icon-button class="form-list__menu-item-action" size="small" variant="standard">
+         <mat-icon class="user-list__icon-button-icon" svgIcon="add-create-dark-icon"></mat-icon>
+        </lib-icon-button>
+      </div>
+
+      <div mat-menu-item class="form-list__menu-item" (click)="goToMassiveCreate()">
+        <span class="form-list__menu-item-label">{{ 'MASSIVE_FORMS' | translate }}</span>
+        <lib-icon-button class="form-list__menu-item-action" size="small" variant="standard">
+         <mat-icon class="user-list__icon-button-icon" svgIcon="add-create-dark-icon"></mat-icon>
+        </lib-icon-button>
+      </div>
+
+      <div mat-menu-item class="form-list__menu-item" (click)="goToMassiveEdit()">
+        <span class="form-list__menu-item-label">{{ 'MASSIVE_EDIT' | translate }}</span>
+        <lib-icon-button class="form-list__menu-item-action" size="small" variant="standard">
+         <mat-icon class="user-list__icon-button-icon" svgIcon="edit-gray"></mat-icon>
+        </lib-icon-button>
+      </div>
+
+      <div mat-menu-item class="form-list__menu-item" (click)="noop()">
+        <span class="form-list__menu-item-label">{{ 'DOWNLOAD_TABLE' | translate }}</span>
+        <lib-icon-button class="form-list__menu-item-action" size="small" variant="standard">
+          <mat-icon class="user-list__icon-button-icon" svgIcon="download-simple"></mat-icon>
+        </lib-icon-button>
+
+      </div>
+
+
+    </mat-menu>
+
+    <mat-tab-group
+      class="form-list__tabs"
+      fitInkBarToContent
+      [mat-stretch-tabs]="false"
+      mat-align-tabs="start"
+      animationDuration="0ms"
+    >
+      <mat-tab label="Vigente">
+        <div class="form-list__tab-content">
+          <app-form-list-filters (filterClick)="goToCreate()"></app-form-list-filters>
+          <lib-shared-table class="form-list__table form-list__table--default" [columns]="filterColumns" [data]="data"
+            [caption]="caption" [emptyState]="emptyState" [enableRowClick]="true" (rowClick)="openRowSideModal($event)">
+            <ng-template libCellTemplate="status" let-row>
+              <lib-slide-toggle
+                [checked]="row.status ? true : false"
+                (checkedChange)="onStatusToggleRequest(row, $event)"
+              ></lib-slide-toggle>
+            </ng-template>
+            <ng-template libCellTemplate="url" let-row>
+              <lib-button
+                class="form-list__url-button"
+                variant="text"
+                size="small"
+                icon="content-copy"
+                [label]="row.url"
+                (click)="copyUrl(row)"
+              />
+            </ng-template>
+            <ng-template libCellTemplate="actions" let-row>
+              <div class="example-flex-container">
+                <lib-icon-button size="small" variant="standard" (click)="openRowSideModal(row)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 19H6.425L16.2 9.225L14.775 7.8L5 17.575V19ZM3 21V16.75L16.2 3.575C16.4 3.39167 16.6208 3.25 16.8625 3.15C17.1042 3.05 17.3583 3 17.625 3C17.8917 3 18.15 3.05 18.4 3.15C18.65 3.25 18.8667 3.4 19.05 3.6L20.425 5C20.625 5.18333 20.7708 5.4 20.8625 5.65C20.9542 5.9 21 6.15 21 6.4C21 6.66667 20.9542 6.92083 20.8625 7.1625C20.7708 7.40417 20.625 7.625 20.425 7.825L7.25 21H3ZM15.475 8.525L14.775 7.8L16.2 9.225L15.475 8.525Z"
+                      fill="#434749" />
+                  </svg>
+                </lib-icon-button>
+                <lib-icon-button size="small" variant="standard" (click)="openRowSideModal(row)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 15L13 11L11.6 9.6L10 11.2V7H8V11.2L6.4 9.6L5 11L9 15ZM2 5V16H16V5H2ZM2 18C1.45 18 0.979167 17.8042 0.5875 17.4125C0.195833 17.0208 0 16.55 0 16V3.525C0 3.29167 0.0375 3.06667 0.1125 2.85C0.1875 2.63333 0.3 2.43333 0.45 2.25L1.7 0.725C1.88333 0.491667 2.1125 0.3125 2.3875 0.1875C2.6625 0.0625 2.95 0 3.25 0H14.75C15.05 0 15.3375 0.0625 15.6125 0.1875C15.8875 0.3125 16.1167 0.491667 16.3 0.725L17.55 2.25C17.7 2.43333 17.8125 2.63333 17.8875 2.85C17.9625 3.06667 18 3.29167 18 3.525V16C18 16.55 17.8042 17.0208 17.4125 17.4125C17.0208 17.8042 16.55 18 16 18H2ZM2.4 3H15.6L14.75 2H3.25L2.4 3Z" fill="#434749"/>
+                    </svg>
+                </lib-icon-button>
+
+              </div>
+            </ng-template>
+          </lib-shared-table>
+        </div>
+      </mat-tab>
+      <mat-tab label="Dada de baja">
+        <div class="form-list__tab-content">
+          <lib-shared-table class="form-list__table form-list__table--with-filters" [columns]="filterDisabledColumns" [data]="data"
+            [caption]="caption" [emptyState]="emptyState" [enableRowClick]="true">
+            <!--ng-template libCellTemplate="actions" let-row>
+              <div class="example-flex-container">
+                <button matIconButton>
+                  <mat-icon svgIcon="archive"></mat-icon>
+                </button>
+                <lib-icon-button size="small" variant="standard" (click)="openRowSideModal(row)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 19H6.425L16.2 9.225L14.775 7.8L5 17.575V19ZM3 21V16.75L16.2 3.575C16.4 3.39167 16.6208 3.25 16.8625 3.15C17.1042 3.05 17.3583 3 17.625 3C17.8917 3 18.15 3.05 18.4 3.15C18.65 3.25 18.8667 3.4 19.05 3.6L20.425 5C20.625 5.18333 20.7708 5.4 20.8625 5.65C20.9542 5.9 21 6.15 21 6.4C21 6.66667 20.9542 6.92083 20.8625 7.1625C20.7708 7.40417 20.625 7.625 20.425 7.825L7.25 21H3ZM15.475 8.525L14.775 7.8L16.2 9.225L15.475 8.525Z"
+                      fill="#434749" />
+                  </svg>
+                </lib-icon-button>
+              </div>
+            </!--ng-template-->
+          </lib-shared-table>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

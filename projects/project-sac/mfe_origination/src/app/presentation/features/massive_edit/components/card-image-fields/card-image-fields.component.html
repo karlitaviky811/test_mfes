@@ -1,0 +1,44 @@
+@for (item of items; track item.title) {
+<div class="card-image-fields__row">
+  <div class="card-image-fields__group">
+    <span class="edit-massive-modal__field-image-label">{{ item.title }}</span>
+    <span class="edit-massive-modal__range-value">{{ item.rangeField.placeholder }}</span>
+    <div class="card-image-fields__file-wrapper" (click)="fileInput.click()">
+      <lib-text-field
+        class="edit-massive-modal__field-image"
+        [control]="controlFor(item.title + '-file', item.fileField.placeholder)"
+        [label]="item.fileField.label"
+        [placeholder]="item.fileField.placeholder"
+        [hint]="item.fileField.hint ?? ''"
+        [disabled]="false"
+        [fullWidth]="true"
+        [suffixIconBand]="false"
+      ></lib-text-field>
+      <input
+        #fileInput
+        type="file"
+        accept="image/*"
+        class="card-image-fields__file-input"
+        (click)="$event.stopPropagation()"
+        (change)="onFileSelected($event, item.title + '-file')"
+      />
+    </div>
+  </div>
+  <div class="card-image-fields__group">
+    <span class="edit-massive-modal__field-image-label">{{ item.backgroundField.label }}</span>
+    <div class="card-image-fields__color-row">
+      <lib-text-field
+        class="edit-massive-modal__field-image-colorpicker"
+        [control]="controlFor(item.title + '-bg', item.backgroundField.placeholder)"
+        [label]="item.backgroundField.label"
+        [placeholder]="item.backgroundField.placeholder"
+        [hint]="item.backgroundField.hint ?? ''"
+        [disabled]="false"
+        [fullWidth]="true"
+        [suffixIconBand]="false"
+      ></lib-text-field>
+      <div class="card-image-fields__color-preview" [style.backgroundColor]="item.backgroundField.color"></div>
+    </div>
+  </div>
+</div>
+}

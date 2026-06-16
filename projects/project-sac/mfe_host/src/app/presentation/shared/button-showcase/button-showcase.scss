@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.btn-showcase {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+  background: var(--app-pallete-scheme-surface-surface-container-lowest, #ffffff);
+}
+
+.btn-showcase__hero {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 52px;
+  background: var(--app-pallete-scheme-surface-surface-container-lowest, #ffffff);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+
+.btn-showcase__heroTitle {
+  margin: 0;
+  color: var(--app-pallete-scheme-surface-on-surface, #181c1e);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1;
+}
+
+.btn-showcase__heroLink {
+  color: var(--app-pallete-scheme-link-link, #239df7);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-showcase__heroDesc {
+  margin: 0;
+  color: var(--app-pallete-scheme-surface-on-surface, #181c1e);
+  font-family: Roboto, Heebo, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  max-width: 980px;
+}
+
+.btn-showcase__heroDivider {
+  height: 1px;
+  width: 100%;
+  background: var(--app-pallete-scheme-surface-outline-variant, #c3c7c9);
+}
+
+.btn-showcase__content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.btn-showcase__hint {
+  margin: 0;
+  max-width: 980px;
+  opacity: 0.9;
+}
+
+.btn-showcase__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.btn-showcase__title {
+  margin: 0;
+}
+
+.btn-showcase__block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-showcase__subtitle {
+  opacity: 0.9;
+}
+
+.btn-showcase__shape {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-showcase__toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.btn-showcase__tocLink {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.btn-showcase__tocLink:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.btn-showcase__tocLink:focus-visible {
+  outline: 2px solid rgba(25, 118, 210, 0.6);
+  outline-offset: 2px;
+}
+
+.btn-showcase__shapeTitle {
+  opacity: 0.85;
+}
+
+.btn-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 12px;
+}
+
+.btn-showcase__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-showcase__cellTitle {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.btn-showcase__cellHint {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.btn-showcase__cellHint code {
+  font-size: 10px;
+  padding: 0 4px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+
+.btn-showcase__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}

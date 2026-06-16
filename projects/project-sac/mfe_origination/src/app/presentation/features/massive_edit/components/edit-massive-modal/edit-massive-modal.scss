@@ -1,0 +1,84 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.edit-massive-modal__tabs {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+  //padding: 1rem;
+  /* El estilo visual del scrollbar lo toma de .app-scrollbar-figma */
+
+  /* Tabs: sin flechas y sin overflow visual del header */
+  ::ng-deep .mat-mdc-tab-header {
+    overflow: hidden;
+  }
+
+  ::ng-deep .mat-mdc-tab-header-pagination {
+    display: none;
+  }
+
+  ::ng-deep .mat-mdc-tab-label-container {
+    flex: 1 1 auto;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    /* oculta la barra */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      height: 0;
+      display: none;
+    }
+  }
+
+
+
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-top: 1rem;
+    padding-bottom: 0.31rem;
+  }
+
+  ::ng-deep .mat-mdc-tab-body-content {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  ::ng-deep .mdc-tab__text-label {
+    white-space: nowrap;
+  }
+
+  ::ng-deep .mdc-tab-indicator__content--underline {
+    border-color: #e42313;
+  }
+
+  ::ng-deep .mdc-tab--active .mdc-tab__text-label {
+    color: #e42313;
+  }
+}
+
+.edit-massive-modal__tab-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-top: calc(1rem - 0.31rem);
+  padding-bottom: calc(1rem - 0.31rem);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  gap: 1rem;
+}

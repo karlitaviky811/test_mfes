@@ -1,0 +1,31 @@
+.massive-benefit-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+
+  &__field {
+    width: 100%;
+  }
+
+  &__delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--rojo-e-42313, #E42313);
+  }
+}
+
+:host ::ng-deep .massive-benefit-row__field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .massive-benefit-row__field textarea.mat-mdc-input-element {
+  resize: none;
+}

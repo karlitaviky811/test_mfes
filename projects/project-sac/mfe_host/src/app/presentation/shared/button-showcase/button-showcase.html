@@ -1,0 +1,148 @@
+<main class="body btn-showcase">
+  <header class="btn-showcase__hero" aria-label="Buttons header">
+    <h1 class="btn-showcase__heroTitle">Buttons</h1>
+
+    <a
+      class="btn-showcase__heroLink"
+      href="https://m3.material.io/styles/typography/overview"
+      target="_blank"
+      rel="noreferrer"
+    >
+      See design guideline
+    </a>
+
+    <p class="btn-showcase__heroDesc">
+      Buttons help people take actions, such as sending an email, sharing a document, or liking a comment.
+    </p>
+
+    <div class="btn-showcase__heroDivider" role="separator" aria-orientation="horizontal"></div>
+  </header>
+
+  <div class="btn-showcase__content">
+    <p class="btn-showcase__hint">
+      Tips: probá <b>hover</b>, <b>focus</b> (Tab), <b>pressed</b> (click/Space) y <b>disabled</b>.
+      En la sección Toggle, verificá <b>selected/unselected</b>.
+    </p>
+
+    <nav class="btn-showcase__toc" aria-label="Button types">
+      <a class="btn-showcase__tocLink" href="#button-filled">Filled</a>
+      <a class="btn-showcase__tocLink" href="#button-tonal">Tonal</a>
+      <a class="btn-showcase__tocLink" href="#button-outlined">Outlined</a>
+      <a class="btn-showcase__tocLink" href="#button-elevated">Elevated</a>
+      <a class="btn-showcase__tocLink" href="#button-text">Text</a>
+      <a class="btn-showcase__tocLink" href="#lib-button">lib-button (M3)</a>
+    </nav>
+
+    <!-- Vista de ejemplo: lib-button con tokens M3 / button-overrides -->
+    <section class="btn-showcase__section" id="lib-button">
+      <h2 class="app-typography-title-medium btn-showcase__title">lib-button (M3 + tokens)</h2>
+      <p class="btn-showcase__hint btn-showcase__hint--block">
+        Ejemplos para comprobar que los tokens de Figma se aplican correctamente vía button-overrides.
+      </p>
+      <div class="btn-showcase__block">
+        <div class="btn-showcase__grid btn-showcase__grid--mat">
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Filled, medium</div>
+            <lib-button label="Label" icon="add-circle-filled" variant="filled" size="medium"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Debug padding (líneas)</div>
+            <p class="btn-showcase__cellHint"><code>[debugPadding]="true"</code>: rojo = fin del leading-space, azul = inicio del trailing-space.</p>
+            <lib-button label="Label" icon="add-circle-filled" variant="filled" size="medium" [debugPadding]="true"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Estado pressed (preview)</div>
+            <p class="btn-showcase__cellHint">Mismo botón con <code>[pressed]="true"</code> para ver padding/morph sin hacer click.</p>
+            <lib-button label="Label" icon="add-circle-filled" variant="filled" size="medium" [pressed]="true"></lib-button>
+            <lib-button label="Label" icon="add-circle-outlined" variant="outlined" size="small" shape="square" [pressed]="true"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Outlined, small</div>
+            <lib-button label="Label" icon="add-circle-outlined" variant="outlined" size="small"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Outlined, small, shape square</div>
+            <lib-button label="Label" icon="add-circle-outlined" variant="outlined" size="small" shape="square"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Tonal, xsmall</div>
+            <lib-button label="Label" icon="add-circle-tonal" variant="tonal" size="xsmall"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Text, large</div>
+            <lib-button label="Label" icon="add-circle-text" variant="text" size="large"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Elevated, medium</div>
+            <lib-button label="Label" icon="add-circle-elevated" variant="elevated" size="medium"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Con ng-content (icono + texto)</div>
+            <lib-button variant="filled" size="small">
+              <mat-icon svgIcon="add-circle-filled"></mat-icon>
+              Label
+            </lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Con inputs label e icon</div>
+            <lib-button label="Label" icon="add-circle-filled" variant="filled" size="small"></lib-button>
+          </div>
+          <div class="btn-showcase__cell">
+            <div class="btn-showcase__cellTitle">Icono trailing</div>
+            <lib-button label="Label" icon="add-circle-outlined" iconPosition="trailing" variant="outlined" size="medium"></lib-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Por variante, shape (round/square) y tamaño (xs, s, medium, large, xlarge) con enabled + disabled -->
+      <div class="btn-showcase__block">
+        <div class="btn-showcase__subtitle app-typography-title-small">Por variante, tamaño (xs, s, medium, large, xlarge) y shape (round / square)</div>
+        @for (variant of variants; track variant) {
+          <div class="btn-showcase__variant">
+            <h3 class="app-typography-title-small btn-showcase__variantTitle">
+              @switch (variant) {
+                @case ('filled') { Filled }
+                @case ('outlined') { Outlined }
+                @case ('tonal') { Tonal }
+                @case ('text') { Text }
+                @case ('elevated') { Elevated }
+                @default { {{ variant }} }
+              }
+            </h3>
+            @for (shape of shapes; track shape) {
+              <div class="btn-showcase__shape">
+                <div class="btn-showcase__shapeTitle app-typography-title-small">Shape: {{ shape }}</div>
+                <div class="btn-showcase__grid btn-showcase__grid--mat">
+                  @for (size of sizes; track size) {
+                    <div class="btn-showcase__cell">
+                      <div class="btn-showcase__cellTitle">{{ size }}</div>
+                      <div class="btn-showcase__row">
+                        <lib-button
+                          label="Label"
+                          [icon]="iconForVariant(variant)"
+                          [variant]="variant"
+                          [size]="size"
+                          [shape]="shape"
+                        ></lib-button>
+                        <lib-button
+                          label="Label"
+                          [icon]="iconForVariant(variant)"
+                          [variant]="variant"
+                          [size]="size"
+                          [shape]="shape"
+                          [disabled]="true"
+                        ></lib-button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+
+  </div>
+</main>

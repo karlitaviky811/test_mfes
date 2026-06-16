@@ -1,0 +1,37 @@
+<section class="select-and-list-options">
+  @if (title()) {
+    <h3 class="select-and-list-options__title">{{ title() }}</h3>
+  }
+
+  @if (showSelect() && form()) {
+    <div [formGroup]="form()!" class="select-and-list-options__field-wrapper">
+      <lib-select-field
+        [formControlName]="controlName()"
+        [label]="label()"
+        [mode]="mode()"
+        [options]="options()"
+        [filterable]="filterable()"
+        [filterPlaceholder]="filterPlaceholder()"
+        [width]="selectWidth()"
+      />
+    </div>
+  }
+
+  @if (!hideListWhenEmpty() || visibleItems().length > 0) {
+    <div class="select-and-list-options__list-wrapper">
+      <lib-list-item
+        class="select-and-list-options__list"
+        [items]="visibleItems()"
+        [selectedIds]="visibleSelectedIds()"
+        [multiple]="multiple()"
+        [showCheckbox]="showCheckbox()"
+        [showAvatar]="showAvatar()"
+        [showDividers]="showDividers()"
+        [backgroundColor]="backgroundColor()"
+        [width]="listWidth()"
+        [checkboxPosition]="checkboxPosition()"
+        (selectionChange)="onSelectionChange($event)"
+      />
+    </div>
+  }
+</section>

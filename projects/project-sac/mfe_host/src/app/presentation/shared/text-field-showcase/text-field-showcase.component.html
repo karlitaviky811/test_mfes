@@ -1,0 +1,67 @@
+<main class="body tf-showcase">
+  <header class="tf-showcase__hero" aria-label="Text fields header">
+    <h1 class="tf-showcase__heroTitle">Text fields</h1>
+    <a class="tf-showcase__heroLink" href="https://m3.material.io/components/text-fields/overview" target="_blank"
+      rel="noreferrer">
+      See design guideline
+    </a>
+    <p class="tf-showcase__heroDesc">
+      Verificá estilos, estados y variantes de los text fields. Probá hover,
+      focus (Tab) y disabled.
+    </p>
+    <div class="tf-showcase__heroDivider" role="separator" aria-orientation="horizontal"></div>
+  </header>
+  <div class="tf-showcase__content">
+    <nav class="tf-showcase__toc" aria-label="Text field variants">
+      <a class="tf-showcase__tocLink" href="#text-field-filled">Filled</a>
+      <a class="tf-showcase__tocLink" href="#text-field-outlined">Outlined</a>
+    </nav>
+    <section>
+      <form [formGroup]="form">
+        <!-- OUTLINED STATES -->
+        <div class="tf-showcase__group">
+          <h2 class="tf-showcase__groupTitle">Outlined</h2>
+          <div class="tf-showcase__card">
+            <label class="tf-showcase__label">Enabled</label>
+            <lib-text-field [control]="usernameOutlined" label="Usuario" appearance="outline" [hint]="'Supporting text'"
+              [placeholder]="'Placeholder'" [showSuffix]="hasMinLengthError(usernameOutlined)" width="12.5rem"
+              [suffixIcon]="hasMinLengthError(usernameOutlined) ? 'info-error' : ''" prefixIcon="search"
+              (suffixEvent)="usernameOutlined.setValue('')" [errorState]="hasExistingError(usernameOutlined)"
+              [error]="getErrorMessage(usernameOutlined)">
+            </lib-text-field>
+          </div>
+
+          <div class="tf-showcase__card">
+            <label class="tf-showcase__label">Disabled</label>
+            <lib-text-field [control]="lastName" label="Usuario" width="12.5rem" appearance="outline"
+              [hint]="'Supporting text'" [placeholder]="'Placeholder'" [showSuffix]="true" [suffixIcon]="'error-circle'"
+              prefixIcon="search" (suffixEvent)="lastName.setValue('')" [disabled]="true">
+            </lib-text-field>
+          </div>
+        </div>
+
+        <!-- FILLED STATES -->
+        <div class="tf-showcase__group">
+          <h2 class="tf-showcase__groupTitle">Filled</h2>
+          <div class="tf-showcase__card">
+            <label class="tf-showcase__label">Enabled</label>
+            <lib-text-field [control]="usernameFilled" label="Usuario" width="12.5rem" appearance="fill"
+              [hint]="'Supporting text'" [placeholder]="'Placeholder'" [showSuffix]="hasMinLengthError(usernameFilled)"
+              [suffixIcon]="hasMinLengthError(usernameFilled) ? 'info-error' : ''" prefixIcon="search"
+              (suffixEvent)="usernameFilled.setValue('')" [errorState]="hasExistingError(usernameFilled)"
+              [error]="getErrorMessage(usernameFilled)">
+            </lib-text-field>
+          </div>
+
+          <div class="tf-showcase__card">
+            <label class="tf-showcase__label">Disabled</label>
+            <lib-text-field [control]="lastName" label="Usuario" appearance="fill" [hint]="'Supporting text'"
+              [placeholder]="'Placeholder'" [showSuffix]="true" [suffixIcon]="'error-circle'" prefixIcon="search"
+              (suffixEvent)="lastName.setValue('')" [disabled]="true">
+            </lib-text-field>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>

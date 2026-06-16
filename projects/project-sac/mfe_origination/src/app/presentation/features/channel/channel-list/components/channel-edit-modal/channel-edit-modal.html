@@ -1,0 +1,46 @@
+<section class="edit-channels">
+  <div class="edit-channels__top-actions">
+    <lib-button
+      class="edit-channels__action-button"
+      [label]="'ADD' | translate"
+      icon="add-create-dark-icon"
+      variant="tonal"
+      size="small"
+      shape="round"
+      [attr.aria-label]="'ADD' | translate"
+      (click)="addChannel()"
+    ></lib-button>
+
+    <input
+      type="file"
+      #fileInput
+      style="display: none"
+      accept=".txt,.csv,text/plain,text/csv"
+      (change)="onFileSelected($event)"
+    />
+
+    <lib-button
+      class="edit-channels__action-button"
+      [label]="'IMPORT' | translate"
+      icon="download-file"
+      variant="tonal"
+      size="small"
+      shape="round"
+      [attr.aria-label]="'IMPORT' | translate"
+      (click)="openFileExplorer()"
+    ></lib-button>
+  </div>
+
+  <div class="edit-channels-boody">
+    <div class="edit-channels__card">
+      <div class="edit-channels__toggle-list app-scrollbar-figma">
+        <app-channel-edit-list-item-variant
+          [items]="selectedOption().items"
+          [editRequest]="editRequest()"
+          (itemSelectionChange)="onItemSelectionChange(selectedOptionIndex(), $event)"
+          (itemNameChange)="onItemNameChange(selectedOptionIndex(), $event.index, $event.name)">
+        </app-channel-edit-list-item-variant>
+      </div>
+    </div>
+  </div>
+</section>

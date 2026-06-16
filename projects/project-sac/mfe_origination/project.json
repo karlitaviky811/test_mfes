@@ -1,0 +1,66 @@
+{
+    "name":  "mfe_origination",
+    "$schema":  "../node_modules/nx/schemas/project-schema.json",
+    "projectType":  "application",
+    "prefix":  "app",
+    "sourceRoot":  "projects/project-sac/mfe_origination/src",
+    "tags":  [
+                 "scope:project-sac",
+                 "type:app"
+             ],
+    "targets":  {
+                    "build":  {
+                                  "executor":  "@nx/vite:build",
+                                  "outputs":  ["{workspaceRoot}/projects/project-sac/mfe_origination/dist/mfe_origination"],
+                                  "options":  {
+                                                  "outputPath":  "projects/project-sac/mfe_origination/dist/mfe_origination",
+                                                  "configFile":  "projects/project-sac/mfe_origination/vite.config.ts"
+                                              },
+                                  "configurations":  {
+                                                         "production":  { "mode":  "production" },
+                                                         "development":  { "mode":  "development" },
+                                                         "qa":  { "mode":  "qa" }
+                                                     },
+                                  "defaultConfiguration":  "production"
+                              },
+                    "serve":  {
+                                  "continuous":  true,
+                                  "executor":  "@nx/vite:dev-server",
+                                  "options":  {
+                                                  "buildTarget":  "mfe_origination:build",
+                                                  "configFile":  "projects/project-sac/mfe_origination/vite.config.ts",
+                                                  "port":  4201
+                                              },
+                                  "configurations":  {
+                                                         "production":  { "buildTarget":  "mfe_origination:build:production" },
+                                                         "development":  { "buildTarget":  "mfe_origination:build:development" },
+                                                         "qa":  { "buildTarget":  "mfe_origination:build:qa" }
+                                                     },
+                                  "defaultConfiguration":  "development"
+                              },
+                    "lint":  {
+                                 "executor":  "@nx/eslint:lint"
+                             },
+                    "serve-static":  {
+                                         "continuous":  true,
+                                         "executor":  "@nx/web:file-server",
+                                         "defaultConfiguration":  "production",
+                                         "options":  {
+                                                         "buildTarget":  "mfe_origination:build",
+                                                         "port":  4201,
+                                                         "watch":  false
+                                                     },
+                                         "configurations":  {
+                                                                "development":  {
+                                                                                    "buildTarget":  "mfe_origination:build:development"
+                                                                                },
+                                                                "qa":  {
+                                                                           "buildTarget":  "mfe_origination:build:qa"
+                                                                       },
+                                                                "production":  {
+                                                                                   "buildTarget":  "mfe_origination:build:production"
+                                                                               }
+                                                            }
+                                     }
+                }
+}

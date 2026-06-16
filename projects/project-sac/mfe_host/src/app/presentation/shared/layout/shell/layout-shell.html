@@ -1,0 +1,17 @@
+<app-header></app-header>
+<section
+  class="container"
+  [class.expanded]="isExpanded()"
+  [class.collapsed]="!isExpanded()"
+  [class.layout-ready]="ready()"
+>
+  <app-sidebar></app-sidebar>
+  <div class="main-content">
+    @if (isNavigating()) {
+      <mat-progress-bar mode="indeterminate" class="route-progress"></mat-progress-bar>
+    }
+    <div class="main-content__outlet">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.user-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  height: 100%;
+  min-height: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  &__title {
+    color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+    margin-top: 9px;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  &__tabs {
+    //margin-top: 24px;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    .mat-mdc-tab-header,
+    .mat-mdc-tab-labels {
+      justify-content: flex-start;
+
+
+    }
+
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+
+.user-edit__tab-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+.user-edit__list-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% + var(--scrollbar-track-width, 0.5rem));
+  margin-right: calc(-1 * var(--scrollbar-track-width, 0.5rem));
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+
+:host ::ng-deep .user-edit__tab-group .mat-mdc-tab-body-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0.31rem;
+  padding-bottom: 0.31rem;
+}
+
+:host ::ng-deep .user-edit__tab-group .mat-mdc-tab-body-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:host ::ng-deep .user-edit__tab-group .mat-mdc-tab-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:host ::ng-deep .user-edit__tab-group .mdc-tab {
+  padding: 0 1rem;
+}
+
+
+.user-edit__commission-toggle {
+  color: #000;
+
+  /* Body/medium */
+  font-family: var(--typescale-Body-medium-Font, Heebo);
+  font-size: var(--typescale-Body-medium-Size, 0.875rem);
+  font-style: normal;
+  font-weight: var(--typescale-Body-medium-Weight, 400);
+  line-height: var(--typescale-Body-medium-Line-Height, 1.25rem);
+  /* 142.857% */
+  letter-spacing: var(--typescale-Body-medium-Tracking, 0.01563rem);
+}
+
+.edit-user-step {
+  &--commission {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}

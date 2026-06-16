@@ -1,0 +1,21 @@
+<div class="massive-benefit-row">
+  <mat-form-field class="massive-benefit-row__field" appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Beneficio</mat-label>
+    <textarea
+      matInput
+      rows="2"
+      [formControl]="fieldControl"
+      [placeholder]="placeholder()"
+    ></textarea>
+  </mat-form-field>
+
+  <lib-icon-button
+    class="massive-benefit-row__delete"
+    size="small"
+    variant="action"
+    aria-label="Eliminar beneficio"
+  >
+    <mat-icon svgIcon="delete"></mat-icon>
+  </lib-icon-button>
+</div>
+

@@ -1,0 +1,52 @@
+
+:host {
+  display: block;
+}
+
+.form-list-filters__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  //padding-top: 0.25rem;
+}
+
+.form-list-filters__clear-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+}
+
+.form-list-filters__row + .form-list-filters__row {
+  margin-top: 2rem;
+}
+
+/* Oculta la flecha por defecto de mat-select y deja solo el matSuffix personalizado */
+:host ::ng-deep .mat-mdc-select-arrow,
+:host ::ng-deep .mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+/* En esta fila no usamos hints/errores bajo el campo; evitamos la altura extra de subscript */
+:host ::ng-deep .form-list-filters__row .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .form-list-filters__row .mat-mdc-form-field-bottom-align::before {
+  display: none;
+}
+
+/* Evita clipping vertical cuando el label flotante sube en foco */
+:host ::ng-deep .form-list-filters__row .mat-mdc-form-field,
+:host ::ng-deep .form-list-filters__row .mat-mdc-form-field-flex,
+:host ::ng-deep .form-list-filters__row .mat-mdc-text-field-wrapper,
+:host ::ng-deep .form-list-filters__row .mdc-text-field,
+:host ::ng-deep .form-list-filters__row .mat-mdc-form-field-infix {
+  overflow: visible !important;
+}
+
+/* Evita que quede espacio reservado para la flecha por defecto */
+:host ::ng-deep .mat-mdc-select-trigger {
+  padding-right: 0 !important;
+}

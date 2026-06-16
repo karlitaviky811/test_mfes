@@ -1,0 +1,88 @@
+:host {
+  display: block;
+}
+
+.import-massive-modal {
+  width: 100%;
+  max-width: 19.5rem;
+  height: min(37.5rem, calc(100vh - 3rem));
+  max-height: 37.5rem;
+  background-color: #f7fafc;
+  border-radius: 28px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.import-massive-modal__title {
+  margin: 0;
+  padding: 24px 24px 12px 24px;
+  font-family: Heebo, sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  color: #181c1e;
+}
+
+.import-massive-modal__description {
+  margin: 0;
+  padding: 0 24px 12px 24px;
+  font-family: Heebo, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  color: #434749;
+}
+
+.import-massive-modal__list-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.import-massive-modal__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+  font-family: Heebo, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #181c1e;
+}
+
+.import-massive-modal__empty-state {
+  margin: 0;
+  padding: 16px 24px;
+  font-family: Heebo, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  color: #434749;
+}
+
+.import-massive-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px 24px;
+}
+
+.import-massive-modal__text-button {
+  border: none;
+  background: transparent;
+  border-radius: 1000px;
+  padding: 10px 16px;
+  color: #e42313;
+  font-family: Heebo, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}

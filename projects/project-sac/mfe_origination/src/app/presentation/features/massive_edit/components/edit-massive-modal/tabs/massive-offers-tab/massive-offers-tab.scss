@@ -1,0 +1,92 @@
+.massive-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__label {
+    color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  &__hint {
+    color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 400;
+    padding-left: 1rem;
+    line-height: 1.125rem;
+  }
+
+  &__textarea {
+    resize: none;
+  }
+
+  &__field {
+    width: 34.8rem;
+    max-width: 100%;
+
+    &--package-name {
+      width: 34.8rem;
+    }
+  }
+
+  &__package-name {
+    display: flex;
+    padding: 0.5rem 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  &__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Quita el espacio reservado bajo el mat-form-field (subscript: hints/errores) solo en estos campos */
+:host ::ng-deep .massive-offers__field--no-subscript .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* Altura del input (Figma): 2.5rem */
+:host ::ng-deep .massive-offers__field--package-name {
+  --mdc-outlined-text-field-container-height: 2.5rem;
+}
+
+:host ::ng-deep .massive-offers__field--package-name .mdc-text-field--outlined {
+  height: 2.5rem;
+}
+
+:host ::ng-deep .massive-offers__field--package-name .mat-mdc-form-field-infix {
+  min-height: 2.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .massive-offers__field--package-name input.mat-mdc-input-element {
+  line-height: 1.5rem;
+  padding: 0;
+}
+
+

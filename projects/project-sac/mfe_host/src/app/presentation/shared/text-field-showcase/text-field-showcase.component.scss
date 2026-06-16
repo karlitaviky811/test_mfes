@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.tf-showcase {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+  padding: 2rem;
+}
+
+.tf-showcase__hero {
+  flex-shrink: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tf-showcase__heroTitle {
+  margin: 0;
+}
+
+.tf-showcase__heroLink {
+  align-self: flex-start;
+  color: var(--app-text-fields-filled-enabled-input-text-filled-text-field-input-text-color, #181c1e);
+}
+
+.tf-showcase__heroDesc {
+  margin: 0;
+  color: var(--app-text-fields-filled-enabled-supporting-text-filled-text-field-supporting-text-color, #434749);
+}
+
+.tf-showcase__heroDivider {
+  height: 1px;
+  background: #e5e9eb;
+}
+
+.tf-showcase__content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+.tf-showcase__toc {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tf-showcase__tocLink {
+  color: var(--app-text-fields-filled-enabled-input-text-filled-text-field-input-text-color, #181c1e);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tf-showcase__section {
+  display: grid;
+  gap: 1rem;
+}
+
+.tf-showcase__title {
+  margin: 0;
+}
+
+.tf-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tf-showcase__card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #f7fafc;
+}
+
+.tf-showcase__cardTitle {
+  font-weight: 600;
+  color: #434749;
+}

@@ -1,0 +1,132 @@
+<div class="user-edit">
+  <div class="user-edit__tabs">
+    <mat-tab-group
+      [mat-stretch-tabs]="true"
+      class="user-edit__tab-group"
+      fitInkBarToContent
+      mat-align-tabs="start"
+      animationDuration="0ms"
+    >
+      <mat-tab label="{{ 'CHANNEL' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <app-select-and-list-options
+            [showSelect]="false"
+            [items]="channelListItems()"
+            [selectedIds]="selectedChannelIds()"
+            [multiple]="true"
+            [showCheckbox]="true"
+            [showAvatar]="false"
+            [showDividers]="true"
+            [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+            [listWidth]="'17.5rem'"
+            checkboxPosition="trailing"
+            (selectionChange)="onChannelSelectionChange($event)"
+          />
+        </div>
+      </mat-tab>
+
+      <mat-tab label="{{ 'ORIGIN' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <section
+            class="user-create-step-user__step user-create-step-user__step--channel"
+          >
+            <app-select-and-list-options
+              [showSelect]="false"
+              [items]="originListItems()"
+              [selectedIds]="selectedOriginIds()"
+              [multiple]="true"
+              [showCheckbox]="true"
+              [showAvatar]="false"
+              [showDividers]="true"
+              [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+              [listWidth]="'17.5rem'"
+              checkboxPosition="trailing"
+              (selectionChange)="onOriginSelectionChange($event)"
+            />
+          </section>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="{{ 'Comercio' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <app-select-and-list-options
+            title="Comercio"
+            [form]="ownerForm"
+            controlName="ownerType"
+            label="Comercio"
+            mode="multiple"
+            [options]="ownerTypeOptions()"
+            [filterable]="true"
+            filterPlaceholder="Buscar..."
+            [items]="selectedOwnerTypeListItems()"
+            [selectedIds]="selectedOwnerTypeIds()"
+            [multiple]="true"
+            [showCheckbox]="true"
+            [showAvatar]="false"
+            [showDividers]="true"
+            [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+            [listWidth]="'17.5rem'"
+            checkboxPosition="trailing"
+            [hideListWhenEmpty]="true"
+            (selectionChange)="onOwnerTypeSelectionChange($event)"
+          />
+        </div>
+      </mat-tab>
+
+      <mat-tab label="{{ 'PDV' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <app-select-and-list-options
+            title="PDV"
+            [form]="ownerForm"
+            controlName="ownerPDV"
+            label="PDV"
+            mode="multiple"
+            [options]="ownerPdvOptions()"
+            [filterable]="true"
+            filterPlaceholder="Buscar..."
+            [items]="pdvListItems()"
+            [selectedIds]="selectedPdvIds()"
+            [multiple]="true"
+            [showCheckbox]="true"
+            [showAvatar]="false"
+            [showDividers]="true"
+            [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+            [listWidth]="'100%'"
+            checkboxPosition="trailing"
+            (selectionChange)="onPdvSelectionChange($event)"
+          />
+        </div>
+      </mat-tab>
+      <mat-tab label="{{ 'Medio' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <app-select-and-list-options
+            [showSelect]="false"
+            [items]="mediumListItems()"
+            [selectedIds]="selectedMediumIds()"
+            [multiple]="true"
+            [showCheckbox]="true"
+            [showAvatar]="false"
+            [showDividers]="true"
+            [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+            [listWidth]="'17.5rem'"
+            checkboxPosition="trailing"
+            (selectionChange)="onMediumSelectionChange($event)"
+          />
+        </div>
+      </mat-tab>
+
+      <mat-tab label="{{ 'Comisión' | translate }}">
+        <div class="user-edit__section app-scrollbar-figma">
+          <section class="edit-user-step edit-user-step--commission">
+            <div class="edit-user-step__commission-toggle">
+              <lib-slide-toggle [checked]="false"></lib-slide-toggle>
+            </div>
+            <span class="user-edit__commission-toggle-text"
+              >Este usuario gana comisión</span
+            >
+          </section>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

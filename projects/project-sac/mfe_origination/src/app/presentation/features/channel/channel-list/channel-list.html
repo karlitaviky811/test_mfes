@@ -1,0 +1,76 @@
+<lib-breadcrumb (parentNavigate)="navigateTo($event)"></lib-breadcrumb>
+<span class="app-typography-headline-medium"
+  >{{ 'CHANNEL_MANAGEMENT' | translate }}</span
+>
+
+<div class="channel-list__options">
+  <!--div class="channel-list__options-header">
+    <span class="channel-list__options-title">{{ 'OPTIONS' | translate }}</span>
+    <div (click)="openEditChannels()" style="cursor: pointer;">
+      <mat-icon class="edit-red" svgIcon="edit-red"></mat-icon>
+    </div>
+  </!--div-->
+
+  <div class="channel-list__layout">
+    <div class="channel-list__options-buttons">
+      @for (item of listItems; track trackOption($index, item)) {
+      <div style="margin-bottom: 0.25rem; padding-top: 0.25rem">
+        <lib-button
+          [label]="item.label"
+          variant="outlined"
+          size="small"
+          [fullWidth]="true"
+          contentAlign="start"
+          [toggle]="true"
+          [selected]="activeOptionId() === item.id"
+          (click)="toggleItem(item, $event)"
+        ></lib-button>
+      </div>
+
+      }
+    </div>
+
+    <lib-divider orientation="vertical" />
+
+    @if(activeOption()){
+    <div class="channel-list__panel">
+      <div class="channel-list__panel-header">
+        <h2 class="channel-list__panel-title">{{ activeOption()?.label }}</h2>
+        <lib-button
+          [label]="'Editar' | translate"
+          icon="edit"
+          variant="tonal"
+          size="small"
+          shape="round"
+          [attr.aria-label]="'EDIT' | translate"
+          (click)="openEditChannels()"
+        ></lib-button>
+      </div>
+      <lib-divider orientation="horizontal" />
+
+      <div class="channel-list__list-scroll app-scrollbar-figma">
+        <lib-list-item
+          class="channel-list__list-item"
+          [items]="activeListItems()"
+          [selectedIds]="selectedActiveIds()"
+          [multiple]="true"
+          [showCheckbox]="true"
+          [showAvatar]="false"
+          [showDividers]="true"
+          [width]="'100%'"
+          checkboxPosition="trailing"
+          (selectionChange)="onActiveSelectionChange($event)"
+        >
+
+        </lib-list-item>
+      </div>
+    </div>
+    } @else{
+    <div class="channel-list__placeholder">
+      <!--p class="channel-list__empty-message">
+        {{ 'SELECT_OPTION_PROMPT' | translate }}
+      </!--p-->
+    </div>
+    }
+  </div>
+</div>

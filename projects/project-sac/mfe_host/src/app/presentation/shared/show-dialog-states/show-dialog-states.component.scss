@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+}
+
+.show-dialog-states {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.show-dialog-states__title {
+  margin: 0;
+}
+
+.show-dialog-states__subtitle {
+  margin: 0;
+  color: #434749;
+}
+
+.show-dialog-states__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}

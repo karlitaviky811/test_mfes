@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.channel-edit-list-item-variant {
+  display: block;
+  width: 100%;
+}
+
+.channel-edit-list-item-variant__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  width: 100%;
+}
+
+.channel-edit-list-item-variant__read-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: calc(var(--lists-wip-common-typography-one-line-list-item-container-height, 56) * 1px);
+  padding: 8px 16px;
+  box-sizing: border-box;
+}
+
+.channel-edit-list-item-variant__edit-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  min-height: calc(var(--lists-wip-common-typography-one-line-list-item-container-height, 56) * 1px);
+  padding: 8px 16px;
+  box-sizing: border-box;
+  background: rgba(24, 28, 30, 0.1);
+}
+
+:host ::ng-deep .ui-list-option:has(.channel-edit-list-item-variant__edit-row) {
+  background: rgba(24, 28, 30, 0.1) !important;
+  border-top-left-radius: var(--shape-Large, 1rem);
+  border-top-right-radius: var(--shape-Large, 1rem);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  overflow: hidden;
+}
+
+.channel-edit-list-item-variant__native-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #181c1e;
+  font-family: Heebo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  padding: 0;
+}
+
+.channel-edit-list-item-variant__icon-btn {
+  border: none;
+  background: transparent;
+  color: #434749;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}

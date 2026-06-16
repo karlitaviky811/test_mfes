@@ -1,0 +1,82 @@
+
+:host{
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+
+.user-create-step-user__field {
+  width: 320px;
+}
+
+.user-create-step-user {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
+  flex: 1 0 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.user-create-step-user__body {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 1rem;
+}
+
+.user-create-step-user__form {
+  width: 100%;
+}
+
+.user-create-step-user__step-title {
+  color: var(--pallete-scheme-surface-on-surface, #181c1e);
+  font-family: var(--typescale-title-medium-font, Heebo), sans-serif;
+  font-size: calc(var(--typescale-title-medium-size, 16) * 1px);
+  font-weight: var(--typescale-title-medium-weight-emphasized, 700);
+  line-height: calc(var(--typescale-title-medium-line-height, 24) * 1px);
+  letter-spacing: calc(var(--typescale-title-medium-tracking, 0.15) * 1px);
+  margin-bottom: 1rem;
+  margin-top: 0;
+}
+
+.user-create-step-user__step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-create-step-user__step--channel {
+  width: 17.5rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.edit-user-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit-user-step__field-wrapper {
+  width: 280px;
+}
+
+.edit-user-step__list {
+  width: 100%;
+}
+
+.edit-user-step--commission {
+  padding-top: 8px;
+}
+
+.edit-user-step__commission-toggle {
+  display: flex;
+  align-items: center;
+}
+

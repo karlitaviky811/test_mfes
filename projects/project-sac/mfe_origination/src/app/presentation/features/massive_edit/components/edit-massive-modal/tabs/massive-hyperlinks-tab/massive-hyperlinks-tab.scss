@@ -1,0 +1,28 @@
+.massive-hyperlinks {
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__input {
+    width: 100%;
+
+    ::ng-deep input.mat-mdc-input-element {
+      color: var(--pallete-scheme-link-link, #239DF7);
+      font-family: var(--Text-fields-outlined-enabled-input-text-outlined-text-field-input-text-font, Heebo), sans-serif;
+      font-size: var(--Text-fields-outlined-enabled-input-text-outlined-text-field-input-text-size, 1rem);
+      font-weight: 500;
+      line-height: var(--Text-fields-outlined-enabled-input-text-outlined-text-field-input-text-line-height, 1.5rem);
+      letter-spacing: var(--Text-fields-outlined-enabled-input-text-outlined-text-field-input-text-tracking, 0.03125rem);
+    }
+  }
+}
+

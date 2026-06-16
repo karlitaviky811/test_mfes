@@ -1,0 +1,50 @@
+<lib-list-item
+  class="channel-edit-list-item-variant"
+  [items]="listItems()"
+  [showCheckbox]="false"
+  [showAvatar]="false"
+  [showDividers]="true"
+  [width]="'100%'"
+  (itemClick)="startEdit($event.id)"
+>
+  <ng-template #itemTemplate let-item>
+    @if (editingId() === item.id) {
+      <div
+        class="channel-edit-list-item-variant__edit-row"
+        [attr.data-edit-row-id]="item.id"
+        (click)="$event.stopPropagation()"
+      >
+        <input
+          #editInput
+          [attr.data-edit-input-id]="item.id"
+          class="channel-edit-list-item-variant__native-input"
+          type="text"
+          placeholder="Escribi la opcion"
+          [value]="draftName()"
+          (input)="onNativeInput($event)"
+          (keydown.enter)="saveEdit(item.id)"
+          (keydown.escape)="cancelEdit()"
+        />
+        <lib-checkbox
+          [checked]="isSelected(item.id)"
+          (click)="$event.stopPropagation()"
+          (checkedChange)="onCheckboxChange(item.id, $event)">
+        </lib-checkbox>
+      </div>
+    } @else {
+      <div class="channel-edit-list-item-variant__read-row">
+        <span
+          class="channel-edit-list-item-variant__label"
+          (click)="startEdit(item.id); $event.stopPropagation()"
+        >
+          {{ item.label }}
+        </span>
+        <lib-checkbox
+          [checked]="isSelected(item.id)"
+          (click)="$event.stopPropagation()"
+          (checkedChange)="onCheckboxChange(item.id, $event)">
+        </lib-checkbox>
+      </div>
+    }
+  </ng-template>
+</lib-list-item>

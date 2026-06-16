@@ -1,0 +1,71 @@
+<div class="form-list-filters" [formGroup]="filtersForm">
+  <div class="form-list-filters__row">
+    <lib-select-field
+      class="form-list-filters__field"
+      formControlName="channel"
+      label="Estado"
+      [options]="selectOptions"
+      [filterable]="true"
+      width="12.5rem"
+      placeholder="Elegir opción"
+    />
+
+    <lib-select-field
+      class="form-list-filters__field"
+      formControlName="origin"
+      label="Canal"
+      [options]="selectOptions"
+      [filterable]="true"
+        width="12.5rem"
+      placeholder="Elegir opción"
+    />
+
+    <lib-select-field
+      class="form-list-filters__field"
+      formControlName="pdv"
+      label="Origen"
+      [options]="selectOptions"
+      [filterable]="true"
+        width="12.5rem"
+      placeholder="Elegir opción"
+    />
+
+    <lib-select-field
+      formControlName="ownerPDV"
+      label="PDV"
+      mode="multiple"
+      [options]="selectOptions"
+      [filterable]="true"
+      filterPlaceholder="Buscar..."
+      width="12.5rem"
+    />
+
+    <lib-select-field
+      class="form-list-filters__field"
+      formControlName="url"
+      label="Medio"
+      [options]="selectOptions"
+      placeholder="Elegir opción"
+      width="12.5rem"
+    />
+
+    <lib-select-field
+      class="form-list-filters__field"
+      formControlName="url"
+      label="Dirección"
+      [options]="selectOptions"
+      placeholder="Elegir opción"
+      width="12.5rem"
+    />
+    <div class="form-list-filters__clear-action">
+      <lib-button
+        [label]="'Limpiar filtros' | translate"
+        variant="tonal"
+        size="small"
+        shape="round"
+        [attr.aria-label]="'EDIT' | translate"
+        (click)="clearFilters()"
+      ></lib-button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1513 @@
+{
+  "graph": {
+    "nodes": {
+      "mfe_massive_edit": {
+        "name": "mfe_massive_edit",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_massive_edit",
+          "name": "mfe_massive_edit",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_massive_edit/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_massive_edit",
+                "index": "projects/project-sac/mfe_massive_edit/src/index.html",
+                "main": "projects/project-sac/mfe_massive_edit/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_massive_edit/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_massive_edit/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_massive_edit/src/styles.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_massive_edit/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_massive_edit/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_massive_edit/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_massive_edit/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_massive_edit/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_massive_edit/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_massive_edit/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_massive_edit/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_massive_edit/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4204,
+                "publicHost": "http://localhost:4204"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_massive_edit:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_massive_edit:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_massive_edit:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "mfe_host:serve"
+              ],
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_massive_edit:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_massive_edit/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_massive_edit/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_massive_edit:build",
+                "port": 4204,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_massive_edit:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_massive_edit:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_massive_edit:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "mfe_channel": {
+        "name": "mfe_channel",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_channel",
+          "name": "mfe_channel",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_channel/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_channel",
+                "index": "projects/project-sac/mfe_channel/src/index.html",
+                "main": "projects/project-sac/mfe_channel/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_channel/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_channel/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_channel/src/styles.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_channel/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_channel/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_channel/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_channel/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_channel/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_channel/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_channel/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_channel/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_channel/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4202,
+                "publicHost": "http://localhost:4202"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_channel:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_channel:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_channel:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "mfe_host:serve"
+              ],
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_channel:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_channel/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_channel/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_channel:build",
+                "port": 4202,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_channel:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_channel:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_channel:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "mfe_auth": {
+        "name": "mfe_auth",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_auth",
+          "name": "mfe_auth",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_auth/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_auth",
+                "index": "projects/project-sac/mfe_auth/src/index.html",
+                "main": "projects/project-sac/mfe_auth/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_auth/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_auth/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_auth/src/styles.scss",
+                  "shared/lib-ui/src/lib/styles/index.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_auth/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_auth/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_auth/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_auth/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_auth/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_auth/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_auth/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_auth/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_auth/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4203,
+                "publicHost": "http://localhost:4203"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_auth:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_auth:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_auth:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_auth:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_auth/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_auth/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_auth:build",
+                "port": 4203,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_auth:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_auth:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_auth:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "mfe_form": {
+        "name": "mfe_form",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_form",
+          "name": "mfe_form",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_form/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_form",
+                "index": "projects/project-sac/mfe_form/src/index.html",
+                "main": "projects/project-sac/mfe_form/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_form/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_form/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_form/src/styles.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_form/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_form/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_form/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_form/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "styles": [
+                    "projects/project-sac/mfe_form/src/styles.scss"
+                  ],
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_form/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_form/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_form/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_form/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_form/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4205,
+                "publicHost": "http://localhost:4205"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_form:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_form:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_form:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "mfe_host:serve"
+              ],
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_form:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_form/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_form/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_form:build",
+                "port": 4205,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_form:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_form:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_form:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "mfe_host": {
+        "name": "mfe_host",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_host",
+          "name": "mfe_host",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_host/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_host",
+                "index": "projects/project-sac/mfe_host/src/index.html",
+                "main": "projects/project-sac/mfe_host/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_host/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_host/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_host/src/styles.scss",
+                  "shared/lib-ui/src/lib/styles/index.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_host/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "1500kb",
+                      "maximumError": "2mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_host/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_host/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_host/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_host/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_host/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "1500kb",
+                      "maximumError": "2mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_host/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_host/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_host/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:module-federation-dev-server",
+              "options": {
+                "port": 4200,
+                "publicHost": "http://localhost:4200"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_host:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_host:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_host:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_host:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_host/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_host/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_host:build",
+                "port": 4200,
+                "spa": true
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_host:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_host:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_host:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "mfe_user": {
+        "name": "mfe_user",
+        "type": "app",
+        "data": {
+          "root": "projects/project-sac/mfe_user",
+          "name": "mfe_user",
+          "$schema": "../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "projects/project-sac/mfe_user/src",
+          "tags": [
+            "scope:project-sac",
+            "type:app"
+          ],
+          "targets": {
+            "build": {
+              "executor": "@nx/angular:webpack-browser",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/mfe_user",
+                "index": "projects/project-sac/mfe_user/src/index.html",
+                "main": "projects/project-sac/mfe_user/src/main.ts",
+                "tsConfig": "projects/project-sac/mfe_user/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "projects/project-sac/mfe_user/public"
+                  }
+                ],
+                "styles": [
+                  "projects/project-sac/mfe_user/src/styles.scss",
+                  "shared/lib-ui/src/lib/styles/index.scss"
+                ],
+                "customWebpackConfig": {
+                  "path": "projects/project-sac/mfe_user/webpack.config.ts"
+                }
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_user/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_user/src/environments/environment.production.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_user/webpack.prod.config.ts"
+                  }
+                },
+                "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true,
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_user/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_user/src/environments/environment.development.ts"
+                    }
+                  ]
+                },
+                "qa": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all",
+                  "fileReplacements": [
+                    {
+                      "replace": "projects/project-sac/mfe_user/src/environments/environment.ts",
+                      "with": "projects/project-sac/mfe_user/src/environments/environment.qa.ts"
+                    }
+                  ],
+                  "customWebpackConfig": {
+                    "path": "projects/project-sac/mfe_user/webpack.prod.config.ts"
+                  }
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production",
+                {
+                  "env": "NX_MF_DEV_REMOTES"
+                }
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@nx/angular:dev-server",
+              "options": {
+                "port": 4201,
+                "publicHost": "http://localhost:4201"
+              },
+              "configurations": {
+                "production": {
+                  "buildTarget": "mfe_user:build:production"
+                },
+                "development": {
+                  "buildTarget": "mfe_user:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_user:build:qa"
+                }
+              },
+              "defaultConfiguration": "development",
+              "dependsOn": [
+                "mfe_host:serve"
+              ],
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "mfe_user:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "test": {
+              "executor": "@nx/jest:jest",
+              "outputs": [
+                "{workspaceRoot}/coverage/{projectRoot}"
+              ],
+              "options": {
+                "jestConfig": "projects/project-sac/mfe_user/jest.config.cts",
+                "tsConfig": "projects/project-sac/mfe_user/tsconfig.spec.json",
+                "passWithNoTests": true
+              },
+              "configurations": {
+                "ci": {
+                  "ci": true,
+                  "codeCoverage": true
+                }
+              },
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "^production",
+                "{workspaceRoot}/jest.preset.js"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "defaultConfiguration": "production",
+              "options": {
+                "buildTarget": "mfe_user:build",
+                "port": 4201,
+                "watch": false
+              },
+              "configurations": {
+                "development": {
+                  "buildTarget": "mfe_user:build:development"
+                },
+                "qa": {
+                  "buildTarget": "mfe_user:build:qa"
+                },
+                "production": {
+                  "buildTarget": "mfe_user:build:production"
+                }
+              },
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "lib-state": {
+        "name": "lib-state",
+        "type": "lib",
+        "data": {
+          "root": "shared/lib-state",
+          "name": "lib-state",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "shared/lib-state/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [
+            "scope:project-sac",
+            "type:lib",
+            "shared:true"
+          ],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "build": {
+              "executor": "@nx/js:tsc",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/shared/lib-state",
+                "main": "shared/lib-state/src/index.ts",
+                "tsConfig": "shared/lib-state/tsconfig.lib.json",
+                "assets": [
+                  "shared/lib-state/*.md",
+                  "shared/lib-state/src/lib/lib-state/lib-state.html",
+                  "shared/lib-state/src/lib/lib-state/lib-state.css"
+                ]
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "lib-core": {
+        "name": "lib-core",
+        "type": "lib",
+        "data": {
+          "root": "shared/lib-core",
+          "name": "lib-core",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "shared/lib-core/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [
+            "scope:project-sac",
+            "type:lib",
+            "shared:true"
+          ],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "build": {
+              "executor": "@nx/js:tsc",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/shared/lib-core",
+                "main": "shared/lib-core/src/index.ts",
+                "tsConfig": "shared/lib-core/tsconfig.lib.json"
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "lib-ui": {
+        "name": "lib-ui",
+        "type": "lib",
+        "data": {
+          "root": "shared/lib-ui",
+          "name": "lib-ui",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "shared/lib-ui/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [
+            "scope:project-sac",
+            "type:lib",
+            "shared:true"
+          ],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "build": {
+              "executor": "@nx/js:tsc",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/shared/lib-ui",
+                "main": "shared/lib-ui/src/index.ts",
+                "tsConfig": "shared/lib-ui/tsconfig.lib.json",
+                "assets": [
+                  "shared/lib-ui/*.md",
+                  "shared/lib-ui/src/lib/lib-ui/lib-ui.html",
+                  "shared/lib-ui/src/lib/lib-ui/lib-ui.scss"
+                ]
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      }
+    },
+    "dependencies": {
+      "mfe_massive_edit": [
+        {
+          "source": "mfe_massive_edit",
+          "target": "lib-ui",
+          "type": "static"
+        }
+      ],
+      "mfe_channel": [
+        {
+          "source": "mfe_channel",
+          "target": "lib-ui",
+          "type": "static"
+        },
+        {
+          "source": "mfe_channel",
+          "target": "lib-state",
+          "type": "static"
+        }
+      ],
+      "mfe_auth": [
+        {
+          "source": "mfe_auth",
+          "target": "lib-ui",
+          "type": "static"
+        }
+      ],
+      "mfe_form": [
+        {
+          "source": "mfe_form",
+          "target": "lib-ui",
+          "type": "static"
+        }
+      ],
+      "mfe_host": [
+        {
+          "source": "mfe_host",
+          "target": "mfe_auth",
+          "type": "dynamic"
+        },
+        {
+          "source": "mfe_host",
+          "target": "mfe_form",
+          "type": "dynamic"
+        },
+        {
+          "source": "mfe_host",
+          "target": "mfe_massive_edit",
+          "type": "dynamic"
+        },
+        {
+          "source": "mfe_host",
+          "target": "mfe_channel",
+          "type": "dynamic"
+        },
+        {
+          "source": "mfe_host",
+          "target": "mfe_user",
+          "type": "dynamic"
+        },
+        {
+          "source": "mfe_host",
+          "target": "lib-state",
+          "type": "static"
+        },
+        {
+          "source": "mfe_host",
+          "target": "lib-ui",
+          "type": "static"
+        }
+      ],
+      "mfe_user": [
+        {
+          "source": "mfe_user",
+          "target": "lib-ui",
+          "type": "static"
+        },
+        {
+          "source": "mfe_user",
+          "target": "lib-state",
+          "type": "static"
+        }
+      ],
+      "lib-state": [],
+      "lib-core": [],
+      "lib-ui": []
+    }
+  }
+}

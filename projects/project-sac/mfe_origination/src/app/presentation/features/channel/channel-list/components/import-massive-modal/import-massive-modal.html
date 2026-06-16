@@ -1,0 +1,49 @@
+<section class="import-massive-modal scroll-content">
+	<h3 class="import-massive-modal__title">Datos duplicados</h3>
+	<p class="import-massive-modal__description">
+		Los siguientes valores no se pueden importar porque estan duplicados. Por favor, regrese al archivo
+		original para corregirlos.
+	</p>
+
+	<div class="import-massive-modal__list-wrap">
+		@if (duplicateItems().length === 0) {
+			<p class="import-massive-modal__empty-state">No se detectaron valores duplicados.</p>
+		} @else {
+		<lib-list-item
+			[items]="duplicateItems()"
+			[showCheckbox]="false"
+			[showAvatar]="false"
+			[showDividers]="true"
+			width="100%"
+			backgroundColor="#f7fafc">
+			<ng-template #itemTemplate let-item>
+				<div class="import-massive-modal__item">
+					<mat-icon>{{ resolvedItemIcon() }}</mat-icon>
+					<span>{{ item.label }}</span>
+				</div>
+			</ng-template>
+		</lib-list-item>
+		}
+	</div>
+
+	<div class="import-massive-modal__actions">
+
+      <lib-button
+        type="button"
+        variant="text"
+        (click)="closeModal()"
+        [label]="'Cancelar'"
+        [size]="'small'"
+        contentAlign="center"
+      ></lib-button>
+      <lib-button
+        type="button"
+        variant="text"
+        [size]="'small'"
+        (click)="onConfirm()"
+        [label]="'Entendido'"
+        contentAlign="center"
+      ></lib-button>
+
+	</div>
+</section>

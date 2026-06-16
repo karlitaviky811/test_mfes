@@ -1,0 +1,24 @@
+<section class="massive-benefits">
+  <div class="massive-benefits__header">
+    <span class="massive-benefits__headline">App MiCredix</span>
+    <lib-button variant="tonal" size="small" label="Agregar" icon="add-create-dark-icon" (click)="onAddBenefit()">
+    </lib-button>
+  </div>
+
+  <span class="massive-benefits__helper">Solo se permiten 5 beneficios con un máximo de 55 caracteres.</span>
+
+  <div class="massive-benefits__sections">
+    @for (section of sections(); track section.title; let sectionIndex = $index) {
+      <div class="massive-benefits__section">
+        @for (item of getItems(section, sectionIndex); track item + '-' + $index) {
+          <app-massive-benefit-row
+            [value]="item"
+            [icon]="icon()"
+            [iconColor]="iconColor()"
+          ></app-massive-benefit-row>
+        }
+      </div>
+    }
+  </div>
+</section>
+

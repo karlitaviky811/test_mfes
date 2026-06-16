@@ -1,0 +1,100 @@
+<div class="form-edit-modal">
+  <!--div class="form-create-modal__stepper">
+    <lib-circular-progress-stepper [currentStep]="currentStep()" [totalsStep]="totalSteps()"></lib-circular-progress-stepper>
+    <span class="form-create-modal__step-title">{{ steps[currentStep()-1].label }}</span>
+  </!--div-->
+
+  @if (currentStep() === 1) {
+  <div class="form-create-modal__grid">
+    @for (field of traceabilityFields; track field.key) {
+      <div class="form-create-modal__col">
+        <lib-select-field
+          [label]="field.label"
+          [placeholder]="field.placeholder"
+          [options]="getFieldOptions(field.key)"
+          [filterable]="true"
+          width="17.5rem"
+        ></lib-select-field>
+      </div>
+    }
+  </div>
+  } @else {
+  @for (item of cardImageItems(); track item.name) {
+  <div class="card-image-fields__row">
+    <div class="card-image-fields__group">
+      <div class="form-create-modal__field-with-action" (click)="fileInput.click()">
+        <lib-text-field
+          class="edit-massive-modal__field-image"
+          [control]="item.fileControl"
+          [label]="item.name"
+          [placeholder]="item.fileName"
+          [hint]="item.hint"
+          appearance="outline"
+          width="17.5rem"
+          [showSuffix]="true"
+          suffixTextIcon="add"
+          (suffixEvent)="fileInput.click()"
+        />
+      </div>
+      <input
+        #fileInput
+        type="file"
+        class="form-create-modal__hidden-input"
+        (change)="onCardFileSelected(item, $event)"
+      />
+    </div>
+    <div class="card-image-fields__group card-image-fields__group--color">
+      <div class="card-image-fields__color-row">
+        <lib-text-field
+          class="edit-massive-modal__field-image-colorpicker"
+          [control]="item.colorControl"
+          [label]="'RESPONSIVE_BACKGROUND' | translate"
+          placeholder="#FFFFFF"
+          [hint]="item.hint"
+          appearance="outline"
+          width="100%"
+        />
+        <div class="card-image-fields__color-preview" [style.backgroundColor]="item.colorControl.value || '#FFFFFF'"></div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="card-image-fields__group card-image-fields__group--description">
+    <div class="card-image-fields__description-row">
+      <mat-form-field appearance="outline" class="form-edit-modal__description-field">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput [formControl]="descriptionControl" rows="2"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+
+  <div class="form-edit-modal__previews">
+    <div class="form-edit-modal__preview form-edit-modal__preview--wide">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedPreviewSrc()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--wide" [src]="selectedPreviewSrc()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--wide" [src]="previewWideSrc" alt="Previsualizacion desktop" />
+      </div>
+    </div>
+    <div class="form-edit-modal__preview form-edit-modal__preview--narrow">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedPreviewSrc()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--narrow" [src]="selectedPreviewSrc()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--narrow" [src]="previewNarrowSrc" alt="Previsualizacion mobile" />
+      </div>
+    </div>
+  </div>
+
+  }
+
+</div>
+
+

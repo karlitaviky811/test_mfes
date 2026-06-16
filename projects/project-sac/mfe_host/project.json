@@ -1,0 +1,75 @@
+{
+  "name": "mfe_host",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "projects/project-sac/mfe_host/src",
+  "tags": ["scope:project-sac", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{workspaceRoot}/projects/project-sac/mfe_host/dist/mfe_host"],
+      "options": {
+        "outputPath": "projects/project-sac/mfe_host/dist/mfe_host",
+        "configFile": "projects/project-sac/mfe_host/vite.config.ts"
+      },
+      "configurations": {
+        "production": {
+          "mode": "production"
+        },
+        "development": {
+          "mode": "development"
+        },
+        "qa": {
+          "mode": "qa"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@nx/vite:dev-server",
+      "options": {
+        "buildTarget": "mfe_host:build",
+        "configFile": "projects/project-sac/mfe_host/vite.config.ts",
+        "port": 4200
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "mfe_host:build:production"
+        },
+        "development": {
+          "buildTarget": "mfe_host:build:development"
+        },
+        "qa": {
+          "buildTarget": "mfe_host:build:qa"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "buildTarget": "mfe_host:build",
+        "port": 4200,
+        "spa": true
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "mfe_host:build:development"
+        },
+        "qa": {
+          "buildTarget": "mfe_host:build:qa"
+        },
+        "production": {
+          "buildTarget": "mfe_host:build:production"
+        }
+      }
+    }
+  }
+}

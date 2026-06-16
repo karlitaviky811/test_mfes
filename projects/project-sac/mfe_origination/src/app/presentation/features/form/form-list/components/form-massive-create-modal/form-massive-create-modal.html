@@ -1,0 +1,140 @@
+<div class="form-edit-modal">
+
+  @if (currentStep() === 1) {
+  <div class="form-massive-create-modal__category">
+    <div class="form-create-modal__col col-max">
+      <lib-select-field
+        [formControl]="categoryControl"
+        label="Categoria a crear"
+        placeholder="Seleccionar categoria"
+        [options]="categoryOptions"
+        [filterable]="false"
+        width="100%"
+      />
+    </div>
+    <span class="form-massive-create-modal__body-medium-text">
+      Seleecione los datos a los que va a vincular estos PDV.
+    </span>
+  </div>
+
+  @if (selectedCategory()) {
+    <div class="form-create-modal__grid">
+      @for (field of visibleSelectors(); track field.key) {
+      <div class="form-create-modal__col">
+        <lib-select-field
+          [formControl]="controlForSelector(field.key)"
+          [label]="field.label"
+          [placeholder]="field.placeholder"
+          [options]="field.options"
+          [filterable]="false"
+          width="100%"
+        />
+      </div>
+      }
+    </div>
+  }
+
+  @if (selectedCategory()) {
+    <div class="form-massive-create-modal__file">
+      <span class="form-massive-create-modal__body-medium-text">Adjunte el documento que contiene los datos a importar y crear.</span>
+      <div class="form-massive-create-modal__file-row">
+        <div class="form-massive-create-modal__field-with-action" (click)="importFileInput.click()">
+          <lib-text-field
+          [control]="fileControl"
+          label="Archivo"
+          placeholder="Seleccionar archivo"
+          [disabled]="false"
+          width="280px"
+          [prefixIcon]="hasImportFile() ? 'attach_file' : ''"
+          [showSuffix]="!hasImportFile()"
+          suffixTextIcon="add"
+          (suffixEvent)="importFileInput.click()"
+        />
+        </div>
+        @if (hasImportFile()) {
+        <lib-icon-button
+          class="form-massive-create-modal__suffix-action-icon"
+          size="small"
+          variant="action"
+          aria-label="Eliminar archivo"
+          (click)="clearImportFile(importFileInput, $event)"
+        >
+          <mat-icon>delete</mat-icon>
+        </lib-icon-button>
+        }
+        <input #importFileInput type="file" class="form-massive-create-modal__hidden-input" (change)="onImportFileSelected($event)" />
+      </div>
+    </div>
+  }
+  } @else {
+  <div class="card-image-fields__row">
+    <div class="card-image-fields__group">
+      <div class="form-massive-create-modal__file-row">
+        <div class="form-massive-create-modal__field-with-action" (click)="gifFileInput.click()">
+          <lib-text-field
+            [control]="gifControl"
+            label="GIF a seleccionar"
+            placeholder="Seleccionar archivo"
+            [disabled]="false"
+            width="280px"
+            [hint]="'Dimensiones: 375 x 400 px'"
+            [prefixIconSrc]="hasGifFile() ? 'gif-icon-massive' : ''"
+            [showSuffix]="!hasGifFile()"
+            suffixTextIcon="add"
+            (suffixEvent)="gifFileInput.click()"
+          />
+        </div>
+
+      </div>
+      <input #gifFileInput type="file" accept="image/gif" class="form-massive-create-modal__hidden-input" (change)="onGifFileSelected($event)" />
+    </div>
+
+    <div class="card-image-fields__group card-image-fields__group--color">
+      <lib-text-field
+        [control]="backgroundControl"
+        label="Fondo responsive"
+        placeholder="#FFFFFF"
+        [hint]="''"
+        [disabled]="false"
+        width="12.5rem"
+      />
+      <div class="card-image-fields__color-preview" [style.backgroundColor]="backgroundControl.value"></div>
+    </div>
+  </div>
+
+  <div class="card-image-fields__group card-image-fields__group--description">
+    <div class="card-image-fields__description-row">
+      <mat-form-field appearance="outline" class="form-edit-modal__description-field">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput [formControl]="descriptionControl" rows="2" maxlength="90" placeholder="Escribi"></textarea>
+        <mat-hint>Máximo 90 caracteres.</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-edit-modal__previews">
+    <div class="form-edit-modal__preview form-edit-modal__preview--wide">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedGifUrl()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--wide" [src]="selectedGifUrl()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--wide" [src]="previewWideSrc" alt="Previsualizacion desktop" />
+      </div>
+    </div>
+    <div class="form-edit-modal__preview form-edit-modal__preview--narrow">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedGifUrl()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--narrow" [src]="selectedGifUrl()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--narrow" [src]="previewNarrowSrc" alt="Previsualizacion mobile" />
+      </div>
+    </div>
+  </div>
+
+  }
+
+</div>

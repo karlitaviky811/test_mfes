@@ -1,0 +1,131 @@
+<div class="form-edit-modal">
+
+  @if (currentStep() === 1) {
+  <div class="form-massive-edit-modal__category">
+    <div class="form-massive-edit-modal__col col-max">
+      <lib-select-field
+        [formControl]="categoryControl"
+        label="Categoría a editar"
+        placeholder="Seleccionar categoría"
+        [options]="categoryOptions"
+        [filterable]="false"
+        width="100%"
+      />
+    </div>
+
+    @if (selectedCategory()) {
+    <div class="form-massive-edit-modal__col col-max">
+      <lib-select-field
+        [formControl]="subCategoryControl"
+        [label]="subCategoryLabel()"
+        [placeholder]="subCategoryPlaceholder()"
+        [options]="subCategoryOptions()"
+        [filterable]="false"
+        width="100%"
+      />
+    </div>
+    }
+  </div>
+
+  @if (showMatchingTable()) {
+    <span class="form-massive-edit-modal__body-medium-text">
+      Todos los formularios que coincidan con esta información serán editados.
+    </span>
+
+    <div class="form-massive-edit-modal__table">
+      <div class="form-massive-edit-modal__table-row form-massive-edit-modal__table-row--header">
+        @for (col of matchingTableColumns(); track col) {
+        <div class="form-massive-edit-modal__table-cell form-massive-edit-modal__table-cell--header">
+          {{ col }}
+        </div>
+        }
+      </div>
+
+      @for (record of matchingRecords(); track $index) {
+      <div class="form-massive-edit-modal__table-row">
+        <div class="form-massive-edit-modal__table-cell">{{ record.canal }}</div>
+        <div class="form-massive-edit-modal__table-cell form-massive-edit-modal__table-cell--highlighted">
+          {{ record.origen }}
+        </div>
+        <div class="form-massive-edit-modal__table-cell">{{ record.comercio }}</div>
+        <div class="form-massive-edit-modal__table-cell">
+          @for (pdv of record.pdv; track pdv) {
+          <span class="form-massive-edit-modal__table-pdv">{{ pdv }}</span>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  }
+
+  } @else {
+  <div class="card-image-fields__row">
+    <div class="card-image-fields__group">
+      <div class="form-massive-edit-modal__file-row">
+        <div class="form-massive-edit-modal__field-with-action" (click)="gifFileInput.click()">
+          <lib-text-field
+            [control]="gifControl"
+            label="Gif"
+            placeholder="Seleccionar Gif"
+            [disabled]="false"
+            width="280px"
+            [hint]="'Dimensiones: 375 x 400 px'"
+            [prefixIconSrc]="hasGifFile() ? 'gif-icon-massive' : ''"
+            [showSuffix]="!hasGifFile()"
+            suffixTextIcon="add"
+            (suffixEvent)="gifFileInput.click()"
+          />
+        </div>
+      </div>
+      <input #gifFileInput type="file" accept="image/gif" class="form-massive-edit-modal__hidden-input" (change)="onGifFileSelected($event)" />
+    </div>
+
+    <div class="card-image-fields__group card-image-fields__group--color">
+      <lib-text-field
+        [control]="backgroundControl"
+        label="Fondo responsive"
+        placeholder="Escribir hex"
+        [hint]="''"
+        [disabled]="false"
+        width="12.5rem"
+      />
+      <div class="card-image-fields__color-preview" [style.backgroundColor]="backgroundControl.value"></div>
+    </div>
+  </div>
+
+  <div class="card-image-fields__group card-image-fields__group--description">
+    <div class="card-image-fields__description-row">
+      <mat-form-field appearance="outline" class="form-edit-modal__description-field">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput [formControl]="descriptionControl" rows="2" maxlength="90" placeholder="Escribir"></textarea>
+        <mat-hint>Máximo 90 caracteres.</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-edit-modal__previews">
+    <div class="form-edit-modal__preview form-edit-modal__preview--wide">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedGifUrl()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--wide" [src]="selectedGifUrl()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--wide" [src]="previewWideSrc" alt="Previsualización desktop" />
+      </div>
+    </div>
+    <div class="form-edit-modal__preview form-edit-modal__preview--narrow">
+      <div class="form-edit-modal__preview-media">
+        @if (selectedGifUrl()) {
+          <img class="form-edit-modal__selected-media form-edit-modal__selected-media--narrow" [src]="selectedGifUrl()" alt="GIF o imagen seleccionada" />
+        }
+      </div>
+      <div class="form-edit-modal__preview-form">
+        <img class="form-edit-modal__preview-form-img form-edit-modal__preview-form-img--narrow" [src]="previewNarrowSrc" alt="Previsualización mobile" />
+      </div>
+    </div>
+  </div>
+
+  }
+
+</div>

@@ -1,0 +1,286 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+:host ::ng-deep .mat-mdc-select-arrow,
+:host ::ng-deep .mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+:host ::ng-deep .mat-mdc-select-trigger {
+  padding-right: 0 !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: var(--gris-696-d-6-f, #696D6F);
+  --mdc-outlined-text-field-hover-outline-color: var(--gris-696-d-6-f, #696D6F);
+  --mdc-outlined-text-field-focus-outline-color: var(--gris-696-d-6-f, #696D6F);
+  --mdc-outlined-text-field-disabled-outline-color: var(--gris-696-d-6-f, #696D6F);
+}
+
+.form-edit-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: calc(100vh - 76px);
+  overflow-y: auto;
+  flex: 1 1 auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 1rem;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.form-massive-edit-modal__category {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-massive-edit-modal__col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.col-max {
+  width: 17.25rem;
+}
+
+.form-massive-edit-modal__body-medium-text {
+  color: var(--pallete-scheme-surface-on-surface, #181C1E);
+  font-family: var(--typescale-Body-medium-Font, Heebo);
+  font-size: var(--typescale-Body-medium-Size, 0.875rem);
+  font-style: normal;
+  font-weight: var(--typescale-Body-medium-Weight, 400);
+  line-height: var(--typescale-Body-medium-Line-Height, 1.25rem);
+  letter-spacing: var(--typescale-Body-medium-Tracking, 0.01563rem);
+}
+
+/* ── Matching records table ── */
+
+.form-massive-edit-modal__table {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.form-massive-edit-modal__table-row {
+  display: contents;
+}
+
+.form-massive-edit-modal__table-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 8rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--pallete-scheme-surface-outline-variant, #C3C7C9);
+  font-family: var(--typescale-Body-medium-Font, Heebo);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--pallete-scheme-surface-on-surface, #181C1E);
+
+  &--header {
+    font-weight: 700;
+    border-bottom: 2px solid var(--pallete-scheme-surface-outline-variant, #C3C7C9);
+  }
+
+  &--highlighted {
+    background: var(--pallete-scheme-surface-surface-container-lowest, #F7FAFC);
+    font-weight: 700;
+  }
+}
+
+.form-massive-edit-modal__table-pdv {
+  display: block;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--pallete-scheme-surface-outline-variant, #C3C7C9);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ── Step 2: Image fields ── */
+
+.form-massive-edit-modal__file-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.form-massive-edit-modal__field-with-action {
+  position: relative;
+  width: 280px;
+  cursor: pointer;
+}
+
+:host ::ng-deep .form-massive-edit-modal__field-with-action .lib-text-field__prefix-image {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.form-massive-edit-modal__hidden-input {
+  display: none;
+}
+
+.card-image-fields__row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+
+.card-image-fields__group {
+  display: flex;
+  flex-direction: column;
+  width: 17rem;
+  gap: 0.5rem;
+
+  &--color {
+    width: auto;
+    flex-direction: row;
+  }
+
+  &--description {
+    width: 100%;
+  }
+}
+
+.card-image-fields__color-preview {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #696D6F;
+  flex: 0 0 auto;
+}
+
+.card-image-fields__description-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .form-edit-modal__description-field .mat-mdc-form-field-infix {
+  min-height: 4.5rem;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+:host ::ng-deep .form-edit-modal__description-field textarea.mat-mdc-input-element {
+  resize: none;
+  line-height: 1.5rem;
+  font-family: var(--text-fields-outlined-enabled-input-text-font, 'Heebo', sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #181C1E;
+  letter-spacing: 0.031rem;
+}
+
+:host ::ng-deep .form-edit-modal__description-field .mat-mdc-form-field-hint {
+  font-family: var(--text-fields-outlined-enabled-supporting-text-font, 'Heebo', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0.025rem;
+  color: #434749;
+}
+
+/* ── Previews ── */
+
+.form-edit-modal__previews {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.form-edit-modal__preview {
+  border: 3px solid var(--pallete-scheme-surface-outline-variant, #C3C7C9);
+  border-radius: 1.125rem;
+  overflow: hidden;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  &--wide {
+    width: 26.5rem;
+    height: 15rem;
+  }
+
+  &--narrow {
+    width: 8rem;
+    height: 17.3125rem;
+  }
+}
+
+.form-edit-modal__preview-media {
+  background: #EFF1F3;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-edit-modal__preview--wide .form-edit-modal__preview-media {
+  height: 9rem;
+}
+
+.form-edit-modal__preview--narrow .form-edit-modal__preview-media {
+  height: 9rem;
+}
+
+.form-edit-modal__selected-media {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+
+  &--wide,
+  &--narrow {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.form-edit-modal__preview-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.form-edit-modal__preview-form-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  &--wide,
+  &--narrow {
+    object-position: center bottom;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-image-fields__row {
+    flex-wrap: wrap;
+  }
+}

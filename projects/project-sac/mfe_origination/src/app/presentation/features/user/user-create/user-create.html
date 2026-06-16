@@ -1,0 +1,99 @@
+<div class="user-create-step-user">
+  <div class="user-create-step-user__body app-scrollbar-figma">
+    @if (currentStep() === 1) {
+      <div class="user-create-step-user__step-title">Datos</div>
+      <form [formGroup]="form" class="user-create-step-user__form">
+        <lib-text-field
+          [width]="'100%'"
+          appearance="outlined"
+          label="Usuario"
+          [control]="form.controls.user"
+          placeholder="Escribí usuario"
+          error=""
+        ></lib-text-field>
+      </form>
+    } @else if (currentStep() === 2) {
+      <section class="user-create-step-user__step user-create-step-user__step--channel">
+        <h3 class="user-create-step-user__step-title">Canal</h3>
+        <app-select-and-list-options
+          [showSelect]="false"
+          [items]="channelListItems()"
+          [selectedIds]="selectedChannelIds()"
+          [multiple]="true"
+          [showCheckbox]="true"
+          [showAvatar]="false"
+          [showDividers]="true"
+          [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+          [listWidth]="'17.5rem'"
+          checkboxPosition="trailing"
+          (selectionChange)="onChannelSelectionChange($event)"
+        />
+      </section>
+    } @else if (currentStep() === 3) {
+      <app-select-and-list-options
+        title="Comercio"
+        [form]="ownerForm"
+        controlName="ownerType"
+        label="Comercio"
+        mode="multiple"
+        [options]="ownerTypeOptions()"
+        [filterable]="true"
+        filterPlaceholder="Buscar..."
+        [items]="selectedOwnerTypeListItems()"
+        [selectedIds]="selectedOwnerTypeIds()"
+        [multiple]="true"
+        [showCheckbox]="true"
+        [showAvatar]="false"
+        [showDividers]="true"
+        [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+        [listWidth]="'17.5rem'"
+        checkboxPosition="trailing"
+        [hideListWhenEmpty]="true"
+        (selectionChange)="onOwnerTypeSelectionChange($event)"
+      />
+    } @else if (currentStep() === 4) {
+      <app-select-and-list-options
+        title="PDV"
+        [form]="ownerForm"
+        controlName="ownerPDV"
+        label="PDV"
+        mode="multiple"
+        [options]="ownerPdvOptions()"
+        [filterable]="true"
+        filterPlaceholder="Buscar..."
+        [items]="pdvListItems()"
+        [selectedIds]="selectedPdvIds()"
+        [multiple]="true"
+        [showCheckbox]="true"
+        [showAvatar]="false"
+        [showDividers]="true"
+        [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+        [listWidth]="'100%'"
+        checkboxPosition="trailing"
+        (selectionChange)="onPdvSelectionChange($event)"
+      />
+    } @else if (currentStep() === 5) {
+      <div class="user-create-step-user__step-title">Medio</div>
+      <app-select-and-list-options
+        [showSelect]="false"
+        [items]="mediumListItems()"
+        [selectedIds]="selectedMediumIds()"
+        [multiple]="true"
+        [showCheckbox]="true"
+        [showAvatar]="false"
+        [showDividers]="true"
+        [backgroundColor]="'var(--pallete-scheme-surface-surface-container-lowest, #FFF)'"
+        [listWidth]="'17.5rem'"
+        checkboxPosition="trailing"
+        (selectionChange)="onMediumSelectionChange($event)"
+      />
+    } @else {
+      <section class="edit-user-step edit-user-step--commission">
+        <h3 class="user-create-step-user__step-title">Comisión</h3>
+        <div class="edit-user-step__commission-toggle">
+          <lib-slide-toggle [checked]="false"></lib-slide-toggle>
+        </div>
+      </section>
+    }
+  </div>
+</div>

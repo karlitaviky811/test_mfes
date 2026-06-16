@@ -1,0 +1,62 @@
+
+
+.button-sidebar{
+    --color-default: #FFFFFF;
+    --color-selected: #E42313;
+    --color-hover: #F0F0F0;
+    --text-color-default: #3E3E3E;
+    --text-color-selected: #FFFFFF;
+    --height: 56px;
+    --width: 100%;
+    --font-weight-default: 500;
+    --font-weight-selected: 700;
+
+    height: var(--height);
+    width: var(--width);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    border: none;
+    background-color: var(--color-default);
+    color: var(--text-color-default);
+    cursor: pointer;
+    transition:width 0.6s ease-in-out, background-color 0.35s ease-in-out, color 0.35s ease-in-out;
+
+    & mat-icon{
+        height: 40px;
+        width: 40px;
+        font-size: 40px;
+        padding: 0px;
+        margin: 0px;
+        flex-shrink: 0;
+    }
+    
+    & p{
+        padding: 8px;
+        font-size: 16px;
+        font-weight: var(--font-weight-selected);
+        user-select: none;
+        overflow: hidden;
+        white-space: nowrap;
+
+    }
+
+    &:hover{
+        background-color: var(--color-hover);
+        color: var(--text-color-default);
+    }
+}
+
+.active {
+  background-color: var(--color-selected);
+  color: var(--text-color-selected);
+  
+  &:hover {
+    background-color: var(--color-selected);
+    color: var(--text-color-selected);
+  }
+}
+
+
+

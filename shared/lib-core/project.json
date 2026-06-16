@@ -1,0 +1,26 @@
+{
+  "name": "lib-core",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "shared/lib-core/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:project-sac", "type:lib", "shared:true"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/shared/lib-core"],
+      "options": {
+        "project": "shared/lib-core/ng-package.json",
+        "tsConfig": "shared/lib-core/tsconfig.lib.json"
+      },
+      "configurations": {
+        "watch": {
+          "watch": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2020",
+    "module": "esnext",
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "mfe_user/Routes": [
+        "projects/project-sac/mfe_user/src/app/remote-entry/entry.routes.ts"
+      ],
+      "mfe_channel/Routes": [
+        "projects/project-sac/mfe_channel/src/app/remote-entry/entry.routes.ts"
+      ],
+
+      "@mfe-workspace/lib-state": [
+        "shared/lib-state/src/index.ts"
+      ],
+      "@mfe-workspace/lib-core": [
+        "shared/lib-core/src/index.ts"
+      ],
+      "mfe_auth/Routes": [
+        "projects/project-sac/mfe_auth/src/app/remote-entry/entry.routes.ts"
+      ],
+      "mfe_massive_edit/Routes": [
+        "projects/project-sac/mfe_massive_edit/src/app/remote-entry/entry.routes.ts"
+      ],
+      "mfe_form/Routes": [
+        "projects/project-sac/mfe_form/src/app/remote-entry/entry.routes.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}
